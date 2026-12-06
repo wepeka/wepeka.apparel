@@ -222,6 +222,9 @@ button.chip:active{transform:translateY(2px)}
 .tile-shot{aspect-ratio:1225/720}
 .tile-shot img{mix-blend-mode:multiply}
 .tile-worn img{position:absolute;inset:0}
+/* mockup terbaru: dua kolom, satu foto mockup per karya, latar mockup dibiarkan apa adanya */
+.looks-new{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:56px 10px;margin-bottom:76px}
+.tile-mock{aspect-ratio:16/10}
 .lb{border:0;padding:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;background:transparent;cursor:zoom-out}
 .lb::backdrop{background:rgba(12,10,9,.94)}
 .lb-in{width:100%;height:100%;display:grid;place-items:center;padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
@@ -399,6 +402,7 @@ a.clink:hover{color:var(--red)}
   .tile-shot{grid-column:1/-1}
   .look:nth-child(even) .tile-shot{order:0}
   .tile-worn{aspect-ratio:4/5}
+  .looks-new{grid-template-columns:minmax(0,1fr);gap:56px;margin-bottom:56px}
   .looks{gap:56px}
   .paper .sec-head{margin-bottom:40px}
   .logo img{width:116px}
@@ -1035,6 +1039,36 @@ input.file,.field input.file{position:absolute;left:0;top:0;width:1px;height:1px
           <h2 class="display">Semua karya untuk klien</h2>
         </div>
         <p class="note">Kaos yang kami produksi untuk klien, tampak depan, belakang, dan saat dikenakan. Tekan foto untuk memperbesar.</p>
+      </div>
+      <div class="looks-new">
+        <article class="look" data-rv>
+          <figure class="tile tile-mock" tabindex="0" role="button" aria-label="Perbesar foto kaos"><img src="assets/portfolio/garvita-semeru-we-are-one.jpg" width="1600" height="902" loading="lazy" alt="Kemeja kerja hitam untuk Garvita Semeru, tampak depan dengan tulisan United as One dan logo di dada, tampak belakang bertuliskan Together We Are One"></figure>
+          <div class="look-cap">
+            <div><h3>Together We Are One</h3><p>Garvita Semeru</p></div>
+            <p class="look-spec">Kemeja kerja · Hitam</p>
+          </div>
+        </article>
+        <article class="look" data-rv>
+          <figure class="tile tile-mock" tabindex="0" role="button" aria-label="Perbesar foto kaos"><img src="assets/portfolio/english-house-unlocks-future.jpg" width="1600" height="1066" loading="lazy" alt="Polo merah untuk English House dengan kerah putih bergaris, logo English House di dada dan tulisan English Unlocks Future di lengan, tampak depan, belakang, dan samping"></figure>
+          <div class="look-cap">
+            <div><h3>English Unlocks Future</h3><p>English House</p></div>
+            <p class="look-spec">Polo · Merah</p>
+          </div>
+        </article>
+        <article class="look" data-rv>
+          <figure class="tile tile-mock" tabindex="0" role="button" aria-label="Perbesar foto kaos"><img src="assets/portfolio/kaum-kasih-diselamatkan.jpg" width="1600" height="1066" loading="lazy" alt="Kaos ungu untuk Kaum Kasih, tampak depan dengan logo salib di dada dan tampak belakang bertuliskan Jangan Berbuat Dosa Lagi Agar Hidupmu Diselamatkan"></figure>
+          <div class="look-cap">
+            <div><h3>Jangan Berbuat Dosa Lagi</h3><p>Kaum Kasih</p></div>
+            <p class="look-spec">Kaos oversize · Ungu</p>
+          </div>
+        </article>
+        <article class="look" data-rv>
+          <figure class="tile tile-mock" tabindex="0" role="button" aria-label="Perbesar foto kaos"><img src="assets/portfolio/familia-es-tas-es-mia.jpg" width="1600" height="900" loading="lazy" alt="Kaos biru untuk Familia, tampak depan dengan tulisan We Are Familia dan tampak belakang bertuliskan Es Tas Es Mia Familia dengan ilustrasi tim basket"></figure>
+          <div class="look-cap">
+            <div><h3>Es Tas Es Mia Familia</h3><p>Familia</p></div>
+            <p class="look-spec">Kaos oversize · Biru</p>
+          </div>
+        </article>
       </div>
       <div class="looks">
         <article class="look" data-rv>
