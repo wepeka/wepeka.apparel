@@ -223,7 +223,8 @@ button.chip:active{transform:translateY(2px)}
 .tile-shot img{mix-blend-mode:multiply}
 .tile-worn img{position:absolute;inset:0}
 /* mockup terbaru: dua kolom, satu foto mockup per karya, latar mockup dibiarkan apa adanya */
-.looks-new{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:56px 10px;margin-bottom:76px}
+.looks-new{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:56px 10px;margin-bottom:76px}
+.tile-shot.flat img{mix-blend-mode:normal}
 .tile-mock{aspect-ratio:16/10}
 .lb{border:0;padding:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;background:transparent;cursor:zoom-out}
 .lb::backdrop{background:rgba(12,10,9,.94)}
@@ -1062,15 +1063,19 @@ input.file,.field input.file{position:absolute;left:0;top:0;width:1px;height:1px
             <p class="look-spec">Kaos oversize · Ungu</p>
           </div>
         </article>
+      </div>
+      <div class="looks">
         <article class="look" data-rv>
-          <figure class="tile tile-mock" tabindex="0" role="button" aria-label="Perbesar foto kaos"><img src="assets/portfolio/familia-es-tas-es-mia.jpg" width="1600" height="900" loading="lazy" alt="Kaos biru untuk Familia, tampak depan dengan tulisan We Are Familia dan tampak belakang bertuliskan Es Tas Es Mia Familia dengan ilustrasi tim basket"></figure>
+          <div class="look-row">
+            <figure class="tile tile-shot flat" tabindex="0" role="button" aria-label="Perbesar foto kaos"><img src="assets/portfolio/familia-es-tas-es-mia.jpg" width="1600" height="900" alt="Kaos biru untuk Familia, tampak depan dengan tulisan We Are Familia dan tampak belakang bertuliskan Es Tas Es Mia Familia dengan ilustrasi tim basket"></figure>
+            <figure class="tile tile-worn" tabindex="0" role="button" aria-label="Perbesar foto"><img src="assets/worn/familia-es-tas-es-mia-front.jpg" width="968" height="1200" loading="lazy" alt="Kaos Es Tas Es Mia Familia saat dikenakan, tampak depan"></figure>
+            <figure class="tile tile-worn" tabindex="0" role="button" aria-label="Perbesar foto"><img src="assets/worn/familia-es-tas-es-mia-back.jpg" width="968" height="1200" loading="lazy" alt="Kaos Es Tas Es Mia Familia saat dikenakan, tampak belakang"></figure>
+          </div>
           <div class="look-cap">
             <div><h3>Es Tas Es Mia Familia</h3><p>Familia</p></div>
             <p class="look-spec">Kaos oversize · Biru</p>
           </div>
         </article>
-      </div>
-      <div class="looks">
         <article class="look" data-rv>
           <div class="look-row">
             <figure class="tile tile-shot" tabindex="0" role="button" aria-label="Perbesar foto kaos"><img src="assets/portfolio/toneetos-made-with-love.jpg" width="1225" height="720" alt="Kaos charcoal untuk Toneeto&#x27;s Kitchen &amp; Coffee, tampak depan dengan logo di dada dan tampak belakang bertuliskan Made With Love"></figure>
