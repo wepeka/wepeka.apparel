@@ -400,7 +400,7 @@
     $('brief-form').addEventListener('submit', function (e) { e.preventDefault(); downloadPdf(); });
     $('brief-copy').addEventListener('click', copyBrief);
     $('brief-wa').addEventListener('click', function () {
-      this.href = 'https://wa.me/6289697066367?text=' + encodeURIComponent(briefText(briefData()));
+      this.href = 'https://wa.me/6285196627609?text=' + encodeURIComponent(briefText(briefData()));
       status('brief-status', tr('Ringkasan pesanan sudah terisi di chat WhatsApp. Lampirkan juga PDF brief dan file desain asli.', 'Your order summary is filled in on the WhatsApp chat. Attach the brief PDF and the original design file too.'));
     });
     /* keadaan awal: logo wepeka sebagai contoh di dada dan tengkuk */
@@ -579,7 +579,7 @@
     /* kaki */
     doc.setDrawColor(red[0], red[1], red[2]); doc.setLineDashPattern([1.6, 1.2], 0); doc.line(14, 272, 196, 272); doc.setLineDashPattern([], 0);
     doc.setFont('helvetica', 'normal'); doc.setFontSize(8.5); doc.setTextColor(grey[0], grey[1], grey[2]);
-    doc.text(doc.splitTextToSize('Kirim PDF ini bersama file desain asli ke admin wepeka.apparel lewat WhatsApp 0896-9706-6367. Minimal pemesanan ' + MIN_QTY + ' pcs untuk tiap desain. Warna di layar bisa berbeda dari warna kain; warna akhir mengikuti kartu warna kain.', 182), 14, 277);
+    doc.text(doc.splitTextToSize('Kirim PDF ini bersama file desain asli ke admin wepeka.apparel lewat WhatsApp 0851-9662-7609. Minimal pemesanan ' + MIN_QTY + ' pcs untuk tiap desain. Warna di layar bisa berbeda dari warna kain; warna akhir mengikuti kartu warna kain.', 182), 14, 277);
     /* halaman file desain */
     var arts = ['front', 'back'].filter(function (v) { return O[v] && O[v].img; });
     if (arts.length) {
