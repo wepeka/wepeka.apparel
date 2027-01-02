@@ -118,7 +118,7 @@ html:has(.latar-terang) .kepala.di-studio .tombol { background: var(--merah); co
 .dok { grid-column: 1; grid-row: 2 / 4; align-self: end; position: relative; z-index: 3; max-width: 640px; width: 100%; padding-top: 30px; }
 .antar { font-size: clamp(16px, 1.2vw, 18.5px); line-height: 1.55; max-width: 33em; margin-bottom: clamp(14px, 2.2vh, 24px); }
 .kartu { background: #fff; color: #1e1e1e; --tinta: #1e1e1e; --redup: #5b5a56; --garis: #d2d2cd; --kertas: #fff; color-scheme: light; }
-.tab { display: flex; border-bottom: 1px solid var(--garis); padding: 0 20px; gap: 26px; }
+.tab { display: flex; border-bottom: 1px solid var(--garis); padding: 0 20px; gap: clamp(12px, 1.5vw, 26px); }
 .tab button { min-height: 52px; font-weight: 600; color: var(--redup); border-bottom: 3px solid transparent; margin-bottom: -1px; }
 .tab [aria-selected=true] { color: var(--tinta); border-color: var(--merah); }
 .tp { padding: 18px 20px 14px; min-height: 206px; }
@@ -158,7 +158,47 @@ input[type=color]::-webkit-color-swatch-wrapper { padding: 0; } input[type=color
 .bahan b { display: block; font: 800 28px/1.1 var(--judul); } .bahan span { font-size: 13.5px; line-height: 1.25; display: block; margin-top: 4px; }
 .bahan [aria-pressed=true] { background: #1e1e1e; color: #fff; }
 .dok-kaki { display: flex; align-items: center; justify-content: space-between; gap: 14px; border-top: 1px solid var(--garis); padding: 0 0 0 20px; font-size: 14.5px; line-height: 1.4; }
-.dok-kaki .tombol { min-height: 54px; }
+.dok-kaki .tombol { min-height: 54px; flex: none; }
+/* ikon di halaman depan, pintu ke halaman desain */
+.ikon-app { grid-column: 2; grid-row: 1; justify-self: end; align-self: start; position: relative; z-index: 4; margin-top: 52px; padding: 8px 10px 10px; display: grid; justify-items: center; gap: 4px; background: var(--cream); color: #1e1e1e; text-decoration: none; text-align: center; white-space: nowrap; font-size: 14.5px; font-weight: 600; line-height: 1.25; }
+.ikon-app svg { width: 58px; height: 58px; transition: transform .25s cubic-bezier(.3, .8, .25, 1); } .ikon-app:hover svg { transform: scale(1.08) rotate(-2deg); } .ikon-app:active svg { transform: scale(.96); }
+.i-baju { fill: var(--merah); } .i-saku { fill: none; stroke: var(--cream); stroke-width: 1.5; stroke-linejoin: round; } .i-garis { stroke: #1e1e1e; stroke-width: 1.6; } .i-tarik { fill: #fff; stroke: #1e1e1e; stroke-width: 1.5; }
+.latar-terang .ikon-app { background: #fff; }
+/* halaman desain */
+html:not([data-laman=desain-baju]) .app, [data-laman=desain-baju] .depan-saja, [data-laman=desain-baju] .studio h1 { display: none; }
+.app-kepala a { display: inline-flex; align-items: center; min-height: 36px; font-size: 15px; font-weight: 600; text-underline-offset: 5px; } .app-kepala h2 { font-size: clamp(34px, 3.3vw, 54px); font-weight: 800; line-height: 1.04; letter-spacing: -.01em; margin: 4px 0 clamp(16px, 2.6vh, 26px); }
+/* ruang studio di halaman desain: putih (Terang) atau hitam (Gelap), disorot tiga lampu dari atas. Ruangannya digambar lukisRuang() */
+[data-laman=desain-baju] .studio { background: #141416; transition: none; } [data-laman=desain-baju] .studio.latar-terang { background: #dededc; } [data-laman=desain-baju] .studio::before { display: none; }
+#ruang { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; pointer-events: none; }
+.rig { --lw: 72px; --lx: 236px; position: absolute; z-index: 1; left: 0; right: 0; top: calc(var(--ly, 160px) - var(--lw) * 1.225 - 6px); height: calc(var(--lw) * 1.225); pointer-events: none; }
+.rig::before { content: ""; position: absolute; left: 0; right: 0; top: 3px; height: 7px; background: linear-gradient(#55575c, #2b2c30 35%, #141416); }
+.rig img { position: absolute; top: 0; left: calc(var(--sx, 50%) - var(--lw) / 2); width: var(--lw); height: auto; max-width: none; } .rig img:first-of-type { margin-left: calc(-1 * var(--lx)); } .rig img:last-of-type { margin-left: var(--lx); transform: scaleX(-1); }
+.rig i { position: absolute; top: 8px; bottom: -11px; left: calc(var(--sx, 50%) - var(--rl, 290px)); width: 2px; margin-left: 10px; background: #6d7076; } .rig i + i { left: calc(var(--sx, 50%) + var(--rl, 290px)); margin-left: -12px; } .dikenakan .rig i { display: none; }
+.rig i::after { content: ""; position: absolute; left: -4px; bottom: -3px; width: 10px; height: 16px; background: linear-gradient(90deg, #17181a, #55575c 45%, #1d1e21); }
+/* studio baju: jenis baju, ukuran, kantong */
+.orang-ket { position: absolute; left: 0; right: 0; bottom: 2px; margin: 0; text-align: center; font-size: 14.5px; line-height: 1.4; pointer-events: none; } .dikenakan .tunggu { bottom: 30px; } .dikenakan .tarik.serong b { right: auto; left: -2px; }
+#kanvas-baju { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; pointer-events: none; opacity: 0; filter: drop-shadow(-26px 30px 22px rgba(70, 0, 0, .36)); }
+.studio.pakai3d #kanvas-baju { opacity: 1; } .studio.latar-terang #kanvas-baju { filter: drop-shadow(-26px 30px 22px rgba(30, 30, 30, .24)); } [data-lampu=mati] .studio:not(.latar-terang) #kanvas-baju { filter: drop-shadow(-26px 30px 22px rgba(30, 0, 0, .5)); } [data-laman=desain-baju] .studio:is(.latar-terang, :not(.latar-terang)) #kanvas-baju { filter: none; }
+.pilih-baju { margin-bottom: 14px; } .pilih-baju button { flex: 1 1 0; padding: 0 12px; }
+.rapat { margin-top: 0; } .gaya-huruf.rapat button { min-height: 42px; }
+.daftar-cm { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 26px; margin-top: 8px; }
+.cm { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 14.5px; font-weight: 600; line-height: 1.25; }
+.angka { display: flex; flex: none; box-shadow: inset 0 0 0 1px #8b8b86; } .angka button { width: 36px; min-height: 42px; font-size: 20px; line-height: 1; } .angka button:hover { background: #1e1e1e; color: #fff; }
+.angka input { width: 3.3em; min-height: 42px; border: 0; background: none; text-align: center; font-weight: 600; padding: 0; } .angka input:focus { background: var(--cream); outline: 0; }
+.baris-pilih { display: grid; grid-template-columns: 7.2em 1fr; align-items: center; } .baris-pilih > span { font-size: 14.5px; font-weight: 600; } .baris-pilih .gaya-huruf { margin: 0; }
+.gaya-huruf .hapus { color: var(--merah-teks); } .gaya-huruf .tambah { text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 2px; }
+.swatch.kecil { display: flex; flex-wrap: wrap; } .swatch.kecil button { width: 28px; height: 28px; aspect-ratio: auto; } .swatch.kecil button::after { content: ""; position: absolute; inset: -6px 0; }
+.garis-ukur { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.garis-ukur path { fill: none; stroke: #fff; stroke-width: 4; } .garis-ukur path + path { stroke: #1e1e1e; stroke-width: 1.6; }
+.tarik { position: absolute; left: 0; top: 0; width: 26px; height: 26px; margin: -13px 0 0 -13px; background: #fff; border: 2px solid #1e1e1e; touch-action: none; }
+.tarik::after { content: ""; position: absolute; inset: -14px; } .tarik.ew { cursor: ew-resize; } .tarik.ns { cursor: ns-resize; } .tarik.serong { cursor: nwse-resize; }
+.tarik b { position: absolute; left: 50%; top: 34px; transform: translateX(-50%); background: #1e1e1e; color: #fff; font: 600 14px/1 var(--isi); padding: 6px 8px; white-space: nowrap; pointer-events: none; } .tarik.ns b { left: 34px; top: 50%; transform: translateY(-50%); } .tarik.ew b { left: auto; right: 34px; top: 50%; transform: translateY(-50%); } .tarik.serong b { left: auto; right: -2px; top: auto; bottom: 34px; transform: none; } .tarik:hover, .pegang .tarik.kini { background: var(--merah); }
+.saku-bingkai i::after { inset: -3px -18px -18px -3px; }
+.tunggu { position: absolute; left: 50%; bottom: 8px; transform: translateX(-50%); background: #1e1e1e; color: #fff; font-size: 14.5px; line-height: 1.4; padding: 8px 14px; width: max-content; max-width: 92%; text-align: center; } .tunggu:empty { display: none; }
+@media (min-width: 861px) {
+  [data-laman=desain-baju] .studio { --tp: max(430px, calc(100svh - var(--kepala) - 184px)); } [data-laman=desain-baju] .stage { grid-row: 1 / 4; align-self: start; margin-top: 92px; height: var(--tp); } [data-laman=desain-baju] .sisi { grid-row: 1 / 4; align-self: start; margin-top: calc(114px + var(--tp)); }
+  [data-laman=desain-baju] .dok { grid-row: 1 / 4; align-self: start; padding-top: clamp(38px, 6.4vh, 76px); } .gulung { max-height: max(260px, calc(100svh - 410px)); overflow-y: auto; } }
+@media (max-width: 560px) { .daftar-cm { grid-template-columns: 1fr; gap: 4px; } .baris-pilih { grid-template-columns: 1fr; padding-top: 8px; } .angka button { width: 46px; min-height: 46px; } .angka input { min-height: 46px; } .swatch.kecil button { width: 36px; height: 36px; } }
 
 /* ---------- kepala bagian ---------- */
 .kepala-bagian { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 24px clamp(24px, 6vw, 110px); align-items: end; padding-block: var(--jarak) clamp(30px, 4vw, 60px); }
@@ -262,6 +302,7 @@ input[type=number] { appearance: textfield; -moz-appearance: textfield; } input:
 
 /* ---------- portofolio, FAQ, kaki ---------- */
 [data-laman] main { padding-top: calc(var(--kepala) - 32px); min-height: calc(100svh - 118px); }
+[data-laman=desain-baju] main { padding-top: 0; }
 [data-laman=kontak] .kontak { min-height: calc(100svh - 118px - var(--kepala) + 32px); display: grid; align-items: center; } [data-laman=kontak] .kontak-isi { padding-block: clamp(56px, 6vw, 96px); }
 .porto { padding-bottom: var(--jarak); } .porto .kepala-bagian, .faq { padding-top: clamp(70px, 8vw, 130px); }
 .porto-kisi { display: grid; gap: clamp(48px, 5.4vw, 84px); }
@@ -315,7 +356,7 @@ details p { padding: 0 44px 22px 0; max-width: 40em; }
   @supports (cursor: image-set(url(a.png) 1x) 1 1, auto) { :root { --k-biasa: image-set(url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAOmSURBVFhH7VdNaFNBEO6xR48e3u72UEHspXqxHtSCKIqCxYooXopCiQfxJIj1kCpYeigKBUUvLfgTKBYVhVAUI5GUWFNjYtOfNG3aGI21P5Ei9LjyLW+W9zZpfkoRhA4M5M3bN7/fzE5qarbofyQhRJ0QotngOvPcppIQYhtj7BpjLMo5l8WYMTbBGPMKIbab32+YhBC1UMoYy8PIkcOH5N2eLhl488rF93p75PlzZ8iRNc75HTht6quKoIBzHoDSgwf2y+HgkPyTz5bkr9GQPHH8GDkS3XBp7JSrdN/0dsjlhVmXofyvWfkzk5C5+TG5spAqcARZ2lFfDyfyQoidpv6ShLRT5EgvKV1d+SbnkxEZGxmSY5G3cnosJFOJYZkYfSdjYb9MT3yUq0vzrmw0NOyCE+mqyoH6UeSkDFFOxoIyk/rsMuJ0LpuOKWcWshNa/rj/IYHUZ9opSkAwQISaU9qXc9NK8WIuWWDY5N9Lc8pRlIZkBE4hRKNpr4CAeNSOAIfIJqPvlROmsfUYGYLDcAbPc6m4wgPnvM+0V0Do5dZTJ7Uy1BxpN6NB25HM//qZqvW+pr0yl5lUMpQhGf+gz1y5fIkAWWva1AS0msoBLmQBv6cSn/TQOd3a4lJOcidokQXqkJeDT6kMzaZdTZZlHXUqQdrHowGtEHzL26FmwovBJ1oGtEPmab/oald0CGEhmYjQbGgz7WrCSxzCYXz0Yy4uZ8bDLgeq4ezMF5meGtHPtgNe064mxpgHhwCaYgqqZbQlZgM9l3XAsqwWHKIOQNuhA5xKUZ7u250KDyQD8ICbR/0PXGfhPILAbwRlO+Ax7WoSQjTh0ICvX30E8AGEpNDRTqobSH7j+lUNwpDjvoDzNDvgON4jSNOuixhjOU/7Ba0ErUSTDQDbs7tRKQLy6QyiJwcoM7gr0AXUQZiqGHBlRzLn/D56mnAARegEGr8wMODrK7icIEM36OhjQbn4fUo7ji7hnPtNewWEcYlInFlAN6ClKJpyjMHlBG93V2dl6SfinD93YgEMMCETpe4DjF6UzIn8SDhA13LUtLMuYYkAFlBvKgWYbkQwRjSGDHaCzPSokpk3IVKPDcqufdU7QRM+hBOY9aQUZUBtkWaUBTsBHIDM3AVoM6o49SbZTqhdEKini6YcO7ahNcuyzpp6qyKUg7YjZAM9X2w3RK1h2EY77YPl7/9KCbcY2oj6vQQHNpzySsheVtvsVd3JbZv6f2CL/hX9BWpL1qLC/7OAAAAAAElFTkSuQmCC) 1x, url(data:image/png;base64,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) 2x) 16 16; --k-klik: image-set(url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAS0SURBVFhH1VdtaFtVGN5Pf4pDFzfaJV2SJplZEkE2EIqooAjiQJCBIP4RBREGA1E3cAxtx8B2s7gqflSsuE42K650Wupau7HW2s2tk1WnbWxyata1uWdb7sjPV5739p6ce26WdOp++MJD03PveT+e9+Ocu2rV/0nshWzAluJ5W+a7bEsM67hhzXdfL4qXyrIQNPf9a7GLucfZkBQEXJ0ao+LIgAfypx/4mYP8NBw19dyy2FKkXcNXpydp/u1dNPPUY/Tb/Ymq+OORB2n+zVeVMyUr/3NJ5h8y9a5Irsvc1pIU5WuzF1ipaawecq+8wE7DEaTG1F9TnDwLpvZSywM+5SvFpc1pWvyqx01Ll2mnqiBybFjo/cSnEJhIRmgkHqL+SAMdC1dwIhaiH5MR+jXj31PY3+YwYeVfM+15BDkH7UuDX/uUXEzHaSgWotFEE00moz5DZzdF6WS8iQajQTqXavbtv/zZ+44TMrfVtKsERYOcm7Qj6u+i6+ncpqhPsYkL6RgNNQdpbGPYs450oDhLUhQom73DtK2oz+142Wd8OB6ii5m4z1gtnEo0MfS1P5992ukOmd9u2gf9Y/BQ3/BLJs6Rm3SvFEiZydpi/2FmwWMc0wueme1mKhiKN9HewGr6oDFA51Mxz7s9wXX87Gi4Ua2hbhCAzt7ci8+5LFTmAyjB4swTD6sXUdEoKqUsk6C9jffS3JmTdKqr3WMIjvXv3EELv5+nfYmwx7nx+yKeVKAWSldmybZEh3LAlvOHTPrRVqhsfa197d009c1hjmD28w/V+kz7W7w2c3qIWhsC7KxyPB2ngWjFWQBpQMorDlhi2Gw99LmZ+7OpZvoiGqK540fZ4GJvN/11wOnxhYlh+jLVTKOJDZ49ANKA7nD/55a0RFZ3IKsPHuRsIOL1WgdohMPOhBPcXmbr6jBryR1MygFUJbxSDlShzUShc59yYPFIj++5jroOIB/Ii74J49VUBIwlI5TraHUinxylpe+P8e8rh7qr0g9gOk6lK9Px8kfvelvRtkQfDp5am4BPg2vp2z1vOFFPjDDtfOAM9vHa+Mfv0YF193j2oI6QTr2ecEBh6ioHSjK/G60BZe5LpzeGGbqyPWvuouLcNFf7kXSlt0+kYqo7Olu2cLG6z84kozxJdT04pnGDUg5cW8pvwWZ9DKMOwAL+umu9GxqoY3OGWsONnAr1LmZEYDUdfLSFOhvWqHVEjXNBZ1KN42Jum3LAYUEUzDrAHMA80NcmklFPS+nQnQKqsbic/7KU2TsNB5xpOPvMk54NmIaYZqaxekDVI3p9DVc23xR0BUckWDAnImhEDnEPWOmJiKhh3Hx/+SAq43Zt2mdxr2KFg+/4lLp3AhSVOSFdIGUwbNIO4KDj3Mv8btOuR0APXhSvb/cpQUGCDbQVhosOrKFeqt2GcAIuU99n2qsqJSmOMxP723zKADCAHOsw6XaByGEcfe8rvFrCXz9S8Myv9S1wM6Dg1I3YEn23ZNwV3OdtS0gowWFldkg1wFluNUQtRbluzusJPL8hRRtXrxSESysOLqRHB4zik40jloIn3U2r/Z8It2kxt40VO99+ytgyzVlcbLiT/kvDt1v+BsMJYJCMzuhvAAAAAElFTkSuQmCC) 1x, url(data:image/png;base64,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) 2x) 16 16; --k-geser: image-set(url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAANtSURBVFhH7ZZNSFRRFMddtmzZ4r13W4xWzma0jQp9gChFQZIRRS2sRdgiDKKQamFtpIUUBC3a5CISoogoECuaCDS1scmP8WMcHR2lcSy1IpAgufG73ft487ToY9rNgcub+3X+/3vO/547BQV5y1ve/tKEEOuFEDt12+Cf/y8mhFhn23ajbdsjjuNIb7NtO+04zlWI+fflxIQQZQa4dv8+efH8WXm79aa829YqLzddUGOFgYAiYlnWLv/+fzJODfCO7dtk18sO+WVpVn78MCXnUjGZnh6SS/OTamww2in37tltonLL7+e3zRtGcozDhlMn5UJmUi5mEnI0+kIO9j6R40OdMhHrkkORZzLW91y+T8cVkSvNl0xa6r0+SaELspYJITYGg1umbdt+pfvkPMnJAX83NSCHo2EXyNsMsVTijerXnzgOgWV84ouIVJSXfRJChPy4ymAYDBbHI91hNiYZcxynmZMQdgAA/7w4swrc24gKqZlKDMjSkhCReKB9heOxiFyTBOCFgUB/++N7yokhwPfI4YNqDPCF9Lj6TURMVOizBjBA0QZr+SJODsA1hQBr47HIytbSkoyJjApzUSDQY8ANASHEZjbjhNOTY+YADQaLleLTqVGXEGsRIX10gTgf3r+jxi3LOmQI0CLd4RVSrUhsKirq8IJ7CCjx4YTcTwx3u/OclGb6kBqLvXb7sxNvZXKsl9MaMZ72EvCSKKgoL5snLH4C3GU2h58+ch161/yqzSb7ZXKkR0VIE+AaZxHIzMa/VVdVfiUFIYThJaEjEGLztZZmlXvyaubJ+YHaGrd/7kyDSoNJCeCQILKaQJ2XwOJ8cqW6qpLU/ChYhsTczJgioQlwBZeP1R1VyueuIyxAyD+ODaBWO2FVayGLbiCvRYieFAHAOQCksm4CbAgJTj3XsM2oG1EhLpwgNsDMich/p66QqfE+1dAFp6R8a19hxtYEN2ZImE0wJwoUFRNatPCzWkARog4wb6qhCbPjOO0avNGPm2U8Ot7HxLwDPDqAIEiuJES4HURmOh5RY3wBp3DpNLnvAWm2LKvGBfoTozSbmkAYeXwgwtUkLZycnEOQvOtXER3l5mlGkKYso3ZAuJ6mEvL7xvWWrJcwZ+Be0/8JohpkVTP1w78v56bFyT+jJtNWPTB5y1veftO+A/0Q7EGxoGaaAAAAAElFTkSuQmCC) 1x, url(data:image/png;base64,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) 2x) 16 16; } }
   html, .lihat { cursor: var(--k-biasa), auto; }
   a, button, summary, select, label[for], .unggah label, .berkas label, .rona, input[type=color], input[type=checkbox], input[type=radio], input[type=file], .rak-panggung.kena, .galeri button { cursor: var(--k-klik), pointer; }
-  .stage, .ring-panggung { cursor: var(--k-geser), grab; } .stage.pegang, .ring-panggung:active { cursor: var(--k-geser), grabbing; }
+  .stage, .ring-panggung { cursor: var(--k-geser), grab; } .tarik.ew { cursor: ew-resize; } .tarik.ns { cursor: ns-resize; } .tarik.serong { cursor: nwse-resize; } .stage.pegang, .ring-panggung:active { cursor: var(--k-geser), grabbing; }
   :disabled { cursor: var(--k-biasa), not-allowed; }
 }
 
@@ -337,11 +378,14 @@ details p { padding: 0 44px 22px 0; max-width: 40em; }
 @media (max-width: 860px) {
   .studio { grid-template-columns: 1fr; grid-template-rows: auto auto auto auto; padding-bottom: 0; min-height: 0; }
   .studio h1 { padding-top: 26px; max-width: max(260px, 78svh); }
-  .stage { grid-column: 1; grid-row: 2; height: min(112vw, 62svh, 560px); margin-top: max(32px, 5.8vw); }
+  .stage { grid-column: 1; grid-row: 2; height: min(112vw, 62svh, 560px); margin-top: max(32px, 5.8vw); } .ikon-app { grid-column: 1; grid-row: 2; margin-top: calc(max(32px, 5.8vw) + 14px); padding: 5px 8px 7px; font-size: 14px; gap: 2px; } .ikon-app svg { width: 46px; height: 46px; }
   .kepala-bagian { row-gap: max(30px, 6vw); }
   .sisi { grid-column: 1; grid-row: 3; padding-bottom: 18px; }
   .dok { grid-column: 1; grid-row: 4; max-width: none; padding-top: 0; margin: 0 calc(-1 * var(--tepi)); width: auto; } .antar { padding: 0 var(--tepi); }
-  .tab { padding: 0 var(--tepi); justify-content: space-between; gap: 10px; } .tp { padding: 16px var(--tepi) 14px; min-height: 0; } .dok-kaki { padding-left: var(--tepi); }
+  .rig { --lw: 46px; --lx: 122px; }
+  [data-laman=desain-baju] .studio { grid-template-rows: none; } [data-laman=desain-baju] .dok { display: contents; } .app-kepala, .pilih-baju { grid-column: 1; position: relative; z-index: 3; } .app-kepala { grid-row: 1; padding-top: 8px; } .pilih-baju { grid-row: 2; margin: 0; }
+  [data-laman=desain-baju] .stage { grid-row: 4; height: min(112vw, 54svh, 560px); margin-top: 84px; } [data-laman=desain-baju] .sisi { grid-row: 5; padding-bottom: 14px; gap: 4px 12px; } [data-laman=desain-baju] .sisi .saklar button { padding: 0 14px; } [data-laman=desain-baju] .kartu { grid-column: 1; grid-row: 6; position: relative; z-index: 3; margin: 0 calc(-1 * var(--tepi)); }
+  .tab { padding: 0 var(--tepi); justify-content: space-between; gap: 14px; overflow-x: auto; scrollbar-width: none; } .tab::-webkit-scrollbar { display: none; } .tab button { flex: none; font-size: 15px; } .tp { padding: 16px var(--tepi) 14px; min-height: 0; } .dok-kaki { padding-left: var(--tepi); }
   .swatch { grid-template-columns: repeat(8, 1fr); } .nama-warna { flex: 1 0 100%; }
   .kepala-bagian, .rak-bawah, .jadi, .pesan-kisi, .klien, .kontak-isi, .faq { grid-template-columns: minmax(0, 1fr); }
   .rak-panggung { height: min(118vw, 560px); } .rak-nama button { flex: none; } .rak-nama { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: calc(-1 * var(--tepi)); padding-inline: var(--tepi); }
@@ -365,6 +409,7 @@ details p { padding: 0 44px 22px 0; max-width: 40em; }
 </style>
 </head>
 <body>
+<script type="importmap">{"imports":{"three":"./studio/three.module.min.js"}}</script>
 <script>(function(){var r=document.documentElement;try{if(localStorage.getItem('wpk-lampu')==='mati')r.setAttribute('data-lampu','mati')}catch(e){}})()</script>
 <a class="lompat" href="#rak" data-en="Skip to our work">Langsung ke karya kami</a>
 
@@ -395,26 +440,51 @@ details p { padding: 0 44px 22px 0; max-width: 40em; }
       <span class="b kata-warna" data-en="Your color,">Warnamu,</span>
       <span class="b" data-en="our stitches.">kami jahit.</span>
     </h1>
+    <canvas class="app" id="ruang" aria-hidden="true"></canvas>
     <canvas id="kanvas-studio" aria-hidden="true"></canvas>
+    <canvas id="kanvas-baju" aria-hidden="true"></canvas>
     <img class="cadangan" src="img/polos-depan.webp" width="1200" height="1221" alt="">
 
-    <div class="stage" id="stage" tabindex="0" role="application" aria-label="Kaos 3D. Geser untuk memutar. Kalau ada desain, tombol panah menggesernya, plus dan minus mengubah ukurannya." data-en-aria-label="Shirt simulator. Drag to spin it. If there is a design, arrow keys move it and plus or minus resize it.">
+    <div class="rig app" id="rig" aria-hidden="true"><img src="img/lampu-samping.webp" width="240" height="294" alt=""><img src="img/lampu-tengah.webp" width="240" height="294" alt=""><img src="img/lampu-samping.webp" width="240" height="294" alt=""><i></i><i></i></div>
+    <div class="stage" id="stage" tabindex="0" role="application" aria-label="Baju 3D. Geser untuk memutar. Di tab Ukuran, tarik kotak putihnya untuk melebarkan atau memanjangkan. Kalau ada desain, tombol panah menggesernya, plus dan minus mengubah ukurannya." data-en-aria-label="3D garment. Drag to spin it. In the Size tab, pull the white squares to change the width or length. If there is a design, arrow keys move it and plus or minus resize it.">
+      <svg class="garis-ukur" id="garis" aria-hidden="true"></svg>
       <div class="bingkai" id="bingkai" hidden><i id="gagang" aria-hidden="true"></i></div>
+      <div class="bingkai saku-bingkai" id="bingkai-saku" hidden><i id="gagang-saku" aria-hidden="true"></i></div>
+      <p class="tunggu" id="baju-status" role="status"></p>
+      <p class="orang-ket app" id="orang-ket" hidden></p>
     </div>
+    <a class="ikon-app depan-saja" href="#desain-baju" aria-label="Desain bajumu sendiri: atur ukuran, kantong, dan modelnya" data-en-aria-label="Design your own: set the size, pockets, and style">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><path class="i-baju" d="M17.5 8c1.3 2.6 3.6 4 6.5 4s5.200-1.400 6.500-4L42 13.500 38.500 22 34 20.300V37H14V20.300L9.500 22 6 13.500Z"/><path class="i-saku" d="M26 20h5.500v6.200L28.750 28 26 26.200Z"/><path class="i-garis" d="M12 42.500h24"/><path class="i-tarik" d="M9.500 40h5v5h-5zM33.500 40h5v5h-5z"/></svg>
+      <span data-en="Design your own">Desain baju</span>
+    </a>
     <div class="sisi">
-      <div class="saklar" role="group" aria-label="Sisi kaos" data-en-aria-label="Side of the shirt">
+      <div class="saklar" role="group" aria-label="Sisi baju" data-en-aria-label="Side of the garment">
         <button type="button" id="v-front" aria-pressed="true" data-en="Front">Depan</button>
         <button type="button" id="v-back" aria-pressed="false" data-en="Back">Belakang</button>
+      </div>
+      <div class="saklar app" id="pilih-orang" role="group" aria-label="Lihat bajunya digantung atau dipakai" data-en-aria-label="See the garment on a hanger or worn">
+        <button type="button" data-orang="" aria-pressed="true" data-en="On a hanger">Digantung</button>
+        <button type="button" data-orang="cowok" aria-pressed="false" data-en="On him">Cowok</button>
+        <button type="button" data-orang="cewek" aria-pressed="false" data-en="On her">Cewek</button>
       </div>
       <button type="button" class="teks-tombol" id="mock-dl" data-en="Download mockup">Download mockup</button>
       <p class="kabar" id="mock-status" role="status"></p>
     </div>
 
     <div class="dok" id="dock">
-      <p class="antar" data-en="Set it up right on the shirt. Change the color, put your name or design on it, then see the front and back.">Utak-atik langsung di kaosnya. Ganti warna, pasang nama atau desainmu, terus cek depan belakangnya.</p>
+      <p class="antar depan-saja" data-en="Set it up right on the shirt. Change the color, put your name or design on it, then see the front and back.">Utak-atik langsung di kaosnya. Ganti warna, pasang nama atau desainmu, terus cek depan belakangnya.</p>
+      <div class="app-kepala app"><a href="#top" data-en="Back to home">Kembali ke beranda</a><h2 data-en="Design your own">Desain bajumu sendiri</h2></div>
+      <div class="saklar pilih-baju app" id="pilih-baju" role="group" aria-label="Jenis baju" data-en-aria-label="Type of garment">
+        <button type="button" data-baju="kaos" aria-pressed="true" data-en="Tee">Kaos</button>
+        <button type="button" data-baju="kemeja" aria-pressed="false" data-en="Shirt">Kemeja</button>
+        <button type="button" data-baju="workshirt" aria-pressed="false">Work shirt</button>
+      </div>
       <div class="kartu">
-        <div class="tab" role="tablist" aria-label="Atur kaos" data-en-aria-label="Set up the shirt">
+        <div class="tab" role="tablist" aria-label="Atur baju" data-en-aria-label="Set up the garment">
           <button type="button" role="tab" id="tab-warna" aria-controls="tp-warna" aria-selected="true" data-en="Color">Warna</button>
+          <button type="button" class="app" role="tab" id="tab-ukuran" aria-controls="tp-ukuran" aria-selected="false" tabindex="-1" data-en="Size">Ukuran</button>
+          <button type="button" class="app" role="tab" id="tab-model" aria-controls="tp-model" aria-selected="false" tabindex="-1" data-en="Style" hidden>Model</button>
+          <button type="button" class="app" role="tab" id="tab-kantong" aria-controls="tp-kantong" aria-selected="false" tabindex="-1" data-en="Pockets">Kantong</button>
           <button type="button" role="tab" id="tab-nama" aria-controls="tp-nama" aria-selected="false" tabindex="-1" data-en="Name">Nama</button>
           <button type="button" role="tab" id="tab-desain" aria-controls="tp-desain" aria-selected="false" tabindex="-1" data-en="Design">Desain</button>
           <button type="button" role="tab" id="tab-bahan" aria-controls="tp-bahan" aria-selected="false" tabindex="-1" data-en="Fabric">Bahan</button>
@@ -430,8 +500,16 @@ details p { padding: 0 44px 22px 0; max-width: 40em; }
           </div>
           <p class="kabar" id="c-status" role="status"></p>
         </div>
+        <div class="tp" id="tp-ukuran" role="tabpanel" aria-labelledby="tab-ukuran" hidden>
+          <div class="gaya-huruf rapat" id="u-potong" role="group" aria-label="Potongan" data-en-aria-label="Cut"></div>
+          <div class="gaya-huruf rapat" id="u-ukuran" role="group" aria-label="Ukuran awal" data-en-aria-label="Starting size"></div>
+          <div class="daftar-cm" id="u-cm"></div>
+          <p class="ket" id="u-ket"></p>
+        </div>
+        <div class="tp gulung" id="tp-model" role="tabpanel" aria-labelledby="tab-model" hidden></div>
+        <div class="tp gulung" id="tp-kantong" role="tabpanel" aria-labelledby="tab-kantong" hidden></div>
         <div class="tp" id="tp-nama" role="tabpanel" aria-labelledby="tab-nama" hidden>
-          <label for="nama" data-en="Name on the shirt">Nama di kaosnya</label>
+          <label for="nama" data-en="Name on the garment">Nama di bajunya</label>
           <input class="isian-nama" id="nama" type="text" maxlength="28" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done" placeholder="Nama brandmu" data-en-placeholder="Your brand name">
           <div class="gaya-huruf" data-gaya role="group" aria-label="Gaya huruf" data-en-aria-label="Lettering style"></div>
           <div class="tinta" data-tinta role="group" aria-label="Warna sablon" data-en-aria-label="Ink color"></div>
@@ -451,7 +529,7 @@ details p { padding: 0 44px 22px 0; max-width: 40em; }
           <p class="kabar" id="d-status" role="status"></p>
         </div>
         <div class="tp" id="tp-bahan" role="tabpanel" aria-labelledby="tab-bahan" hidden>
-          <div class="bahan" id="fabs" role="group" aria-label="Ketebalan cotton combed" data-en-aria-label="Combed cotton weight"></div>
+          <div class="bahan" id="fabs" role="group" aria-label="Pilihan kain" data-en-aria-label="Fabric options"></div>
           <p class="ket" id="fab-desc"></p>
         </div>
         <div class="dok-kaki"><p id="dock-sum"></p><a class="tombol kecil" href="#pesan" data-en="Continue to order">Lanjut pesan</a></div>
@@ -523,7 +601,7 @@ details p { padding: 0 44px 22px 0; max-width: 40em; }
     <div class="lebar">
       <div class="kepala-bagian">
         <h2 class="pas" id="judul-pesan" data-condong=".3"><span class="b" data-en="Decided?">Sudah fiks?</span> <span class="b" data-en="Fill in this form.">Isi form ini.</span></h2>
-        <p data-en="Choose the item, fabric, and color, then upload your design. The design you tried on the 3D shirt isn’t carried over, so please upload it again here.">Pilih item, bahan, dan warnanya, terus upload desainmu. Desain yang kamu coba di kaos 3D nggak ikut ke sini, jadi upload lagi ya.</p>
+        <p data-en="Choose the item, fabric, and color, then upload your design. Coming from the 3D studio? Your sizes, pockets, and color are filled in already. The design file isn’t, so please upload it again here.">Pilih item, bahan, dan warnanya, terus upload desainmu. Kalau kamu dari studio 3D, ukuran, kantong, dan warnanya sudah terisi. File desainnya belum ikut, jadi upload lagi ya.</p>
       </div>
       <div class="pesan-kisi">
         <form id="brief-form" novalidate>
@@ -614,7 +692,7 @@ details p { padding: 0 44px 22px 0; max-width: 40em; }
     <div class="lebar">
       <h2 class="pas" id="judul-cara" data-condong=".2"><span class="b" data-en="Four steps, done.">Empat langkah, jadi.</span></h2>
       <ol>
-        <li><h3 data-en="Try it first">Coba dulu</h3><p data-en="Play with colors and your design on the 3D shirt. You can download the mockup. Skip this if you already know what you want.">Mainin warna dan desainmu di kaos 3D. Mockupnya bisa di-download. Kalau sudah yakin, langsung lewati aja.</p></li>
+        <li><h3 data-en="Try it first">Coba dulu</h3><p data-en="Design your own in the 3D studio: size, pockets, color, and print. You can download the mockup. Skip this if you already know what you want.">Desain bajumu di studio 3D: ukuran, kantong, warna, sampai sablonnya. Mockupnya bisa di-download. Kalau sudah yakin, langsung lewati aja.</p></li>
         <li><h3 data-en="Fill in the order form">Isi form pesanan</h3><p data-en="Choose the item, fabric, and color, upload the design, then write the quantity per size. Download the brief PDF.">Pilih item, bahan, dan warna, upload desain, terus isi jumlah per ukuran. Download brief PDF-nya.</p></li>
         <li><h3 data-en="Send it to our admin">Kirim ke admin</h3><p data-en="Press Send on WhatsApp, then attach the brief PDF and the original design files in the chat.">Klik Kirim lewat WhatsApp, terus lampirkan brief PDF dan file desain aslinya di chat.</p></li>
         <li><h3 data-en="We make it and ship it">Kami jahit dan kirim</h3><p data-en="Cut, sewn, checked, then sent to your address. Estimated 21 working days after the deal.">Dipotong, dijahit, dicek, terus dikirim ke alamatmu. Perkiraan jadinya 21 hari kerja sejak deal.</p></li>
@@ -1128,21 +1206,21 @@ details p { padding: 0 44px 22px 0; max-width: 40em; }
   var W = (window.WPK = window.WPK || {}), GL = W.GL;
   var N = 8;                                   /* simpul rantai kain dari bahu ke ujung bawah */
   var KISI = window.innerWidth < 760 ? 44 : 60;  /* kerapatan jaring kain */
-  var TEBAL = 0.052, TEPI = 0.13;
+  var TEBAL = 0.052, TEPI = 0.13, asli = 1.0175;
 
   /* ---------- siluet foto -> ketebalan badan ---------- */
-  function siluet(img, leher) {
+  function siluet(img, leher, L, H) {            /* L dan H: lebar dan tinggi bidang gambar, 1 = lebar foto asli */
     var n = 144, c = document.createElement('canvas'); c.width = c.height = n;
     var x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(img, 0, 0, n, n);
-    var p = x.getImageData(0, 0, n, n).data, d = new Float32Array(n * n), i, j, k, v, asp = img.naturalHeight / img.naturalWidth, a = 1, b = asp, s = Math.sqrt(1 + asp * asp);
+    var p = x.getImageData(0, 0, n, n).data, d = new Float32Array(n * n), i, j, k, v, asp = H / L, a = 1, b = asp, s = Math.sqrt(1 + asp * asp);
     function D(i, j) { return i < 0 || j < 0 || i >= n || j >= n ? 0 : d[j * n + i]; }
     for (k = 0; k < n * n; k++) d[k] = p[k * 4 + 3] > 120 ? 1e3 : 0;
     for (j = 0; j < n; j++) for (i = 0; i < n; i++) { k = j * n + i; if (d[k]) d[k] = Math.min(d[k], D(i - 1, j) + a, D(i, j - 1) + b, D(i - 1, j - 1) + s, D(i + 1, j - 1) + s); }
     for (j = n - 1; j >= 0; j--) for (i = n - 1; i >= 0; i--) { k = j * n + i; if (d[k]) d[k] = Math.min(d[k], D(i + 1, j) + a, D(i, j + 1) + b, D(i + 1, j + 1) + s, D(i - 1, j + 1) + s); }
     var h = new Float32Array(n * n);
-    for (k = 0; k < n * n; k++) { v = Math.min(1, d[k] / n / TEPI); h[k] = d[k] ? TEBAL * (1 - (1 - v) * (1 - v)) : 0; }
-    if (leher) for (j = 0; j < n * .12; j++) for (i = 0; i < n; i++) {     /* lubang leher: bagian dalamnya masuk ke belakang */
-      var u = (i / n - .5) / .132; if (Math.abs(u) < 1 && j / n < .094 * Math.sqrt(1 - u * u)) h[j * n + i] = -TEBAL * .03;
+    for (k = 0; k < n * n; k++) { v = Math.min(1, d[k] / n * L / TEPI); h[k] = d[k] ? TEBAL * (1 - (1 - v) * (1 - v)) : 0; }
+    if (leher) for (j = 0; j < n * .12 / H; j++) for (i = 0; i < n; i++) {     /* lubang leher: bagian dalamnya masuk ke belakang */
+      var u = (i / n - .5) * L / .132; if (Math.abs(u) < 1 && j / n * H / asli < .094 * Math.sqrt(1 - u * u)) h[j * n + i] = -TEBAL * .03;
     }
     for (var q = 0; q < 3; q++) { var h2 = h.slice(); for (j = 1; j < n - 1; j++) for (i = 1; i < n - 1; i++) { k = j * n + i; h[k] = (h2[k] * 4 + h2[k - 1] + h2[k + 1] + h2[k - n] + h2[k + n]) / 8; } }
     var r = [0, 0, 0], jml = 0; for (k = 0; k < n * n; k += 3) if (p[k * 4 + 3] > 200) { r[0] += p[k * 4]; r[1] += p[k * 4 + 1]; r[2] += p[k * 4 + 2]; jml++; }
@@ -1152,7 +1230,7 @@ details p { padding: 0 44px 22px 0; max-width: 40em; }
     var x = Math.max(0, Math.min(n - 1.001, u * n - .5)), y = Math.max(0, Math.min(n - 1.001, v * n - .5)), i = x | 0, j = y | 0, a = x - i, b = y - j, k = j * n + i;
     return (f[k] * (1 - a) + f[k + 1] * a) * (1 - b) + (f[k + n] * (1 - a) + f[k + n + 1] * a) * b;
   }
-  function jaring(gl, s) {
+  function jaring(gl, s, m) {
     var g = KISI, d = [], ix = [], i, j, e = 1 / g, ada = [];
     for (j = 0; j <= g; j++) for (i = 0; i <= g; i++) {
       var u = i / g, v = j / g;
@@ -1163,7 +1241,7 @@ details p { padding: 0 44px 22px 0; max-width: 40em; }
       var a = j * (g + 1) + i, b = a + 1, c = a + g + 1, f = c + 1;
       if (ada[a] || ada[b] || ada[c] || ada[f]) ix.push(a, b, c, b, f, c);
     }
-    var m = { v: gl.createBuffer(), i: gl.createBuffer(), n: ix.length };
+    m = m || { v: gl.createBuffer(), i: gl.createBuffer() }; m.n = ix.length;
     gl.bindBuffer(gl.ARRAY_BUFFER, m.v); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(d), gl.STATIC_DRAW);
     gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, m.i); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(ix), gl.STATIC_DRAW);
     return m;
@@ -1187,21 +1265,21 @@ details p { padding: 0 44px 22px 0; max-width: 40em; }
   var UMUM = 'uniform vec4 uLayar; uniform float uD;' +
     'vec4 proyeksi(vec3 p){ float w=max(.05,1.-p.z/uD); vec2 q=uLayar.zw+(p.xy-uLayar.zw)/w; const float a=.25,b=4.;' +
     ' return vec4((q.x/uLayar.x*2.-1.)*w,(1.-q.y/uLayar.y*2.)*w,w*(b+a)/(b-a)-2.*a*b/(b-a),w); }';
-  var VS = 'attribute vec2 aUv; attribute vec3 aH; uniform float uS,uAsp,uSisi,uWaktu,uKibar,uMekar,uY; uniform vec4 uSimpul[8]; uniform vec4 uBayang;' + UMUM +
+  var VS = 'attribute vec2 aUv; attribute vec3 aH; uniform float uS,uLb,uAsp,uSisi,uWaktu,uKibar,uMekar,uY; uniform vec4 uSimpul[8]; uniform vec4 uBayang;' + UMUM +
     'varying vec2 vUv; varying vec3 vN,vN0,vP; varying float vH;' +
     'vec4 simpul(float f){ float i=floor(f),t=f-i,t2=t*t,t3=t2*t; int a=int(clamp(i-1.,0.,7.)),b=int(clamp(i,0.,7.)),c=int(clamp(i+1.,0.,7.)),d=int(clamp(i+2.,0.,7.));' +
     ' return (uSimpul[a]*(1.-3.*t+3.*t2-t3)+uSimpul[b]*(4.-6.*t2+3.*t3)+uSimpul[c]*(1.+3.*t+3.*t2-3.*t3)+uSimpul[d]*t3)/6.; }' +
     'vec3 lekuk(vec2 p,float h){ float v=p.y; vec4 s=simpul(clamp((v-.09)/.91,0.,1.2)*7.);' +
-    ' float x=(p.x-.5)*uS*uSisi,y=v*uAsp*uS,z=h*uS*uSisi, turun=smoothstep(.06,1.,v), a=x/uS, sam=smoothstep(.22,.5,abs(a));' +
+    ' float x=(p.x-.5)*uLb*uS*uSisi,y=v*uAsp*uS,z=h*uS*uSisi, turun=smoothstep(.06,1.,v), a=x/uS, sam=smoothstep(.22,.5,abs(a));' +
     ' z+=uS*uKibar*(turun*(.030*sin(a*14.+uWaktu*4.6+v*3.)+.016*sin(a*27.-uWaktu*6.3+v*7.))+sam*.030*sin(uWaktu*5.4+v*9.+sign(a)));' +
     ' z*=1.+uMekar*turun*1.5; x*=1.+uMekar*turun*.05; y-=sam*uMekar*uS*.10;' +
     ' float c=cos(s.x),d=sin(s.x); return vec3(x*c+z*d+s.y, y+uY, -x*d+z*c+s.z); }' +
     'void main(){ vUv=aUv; vH=aH.x; vec3 p=lekuk(aUv,aH.x);' +
     ' if(uBayang.w>0.){ float k=p.z-uBayang.z; p=vec3(p.xy+uBayang.xy*k,uBayang.z); gl_Position=proyeksi(p); vN=vN0=vP=vec3(0.); return; }' +
     ' const float e=.012; vec3 a=lekuk(aUv+vec2(e,0.),aH.x+aH.y*e),b=lekuk(aUv+vec2(0.,e),aH.x+aH.z*e);' +
-    ' vN=cross(a-p,b-p)/(uS*uS*e*e); vN0=vec3(-aH.y,-aH.z/uAsp,1.); vP=p; gl_Position=proyeksi(p); }';
+    ' vN=cross(a-p,b-p)/(uS*uS*e*e); vN0=vec3(-aH.y/uLb,-aH.z/uAsp,1.); vP=p; gl_Position=proyeksi(p); }';
   var FS = 'precision highp float; varying vec2 vUv; varying vec3 vN,vN0,vP; varying float vH;' +
-    'uniform sampler2D uFoto,uSablon; uniform vec4 uBayang,uLayar; uniform float uD,uPolos,uAda,uCelup,uTerang,uLuar,uTepi; uniform vec3 uWarna,uLama,uL,uDalam;' +
+    'uniform sampler2D uFoto,uSablon; uniform vec4 uBayang,uLayar; uniform float uD,uPolos,uAda,uCelup,uTerang,uLuar,uTepi; uniform vec2 uPeta; uniform vec3 uWarna,uLama,uL,uDalam;' +
     'float acak(vec2 p){ p=fract(p*vec2(.1031,.1030)); p+=dot(p,p.yx+33.33); return fract((p.x+p.y)*p.x); }' +
     'float halus(float x){ float i=floor(x),f=fract(x); f=f*f*(3.-2.*f); return mix(acak(vec2(i,3.)),acak(vec2(i+1.,3.)),f); }' +
     'float sinar(vec3 n){ float d=dot(n,uL)*.5+.5; return .30+.80*d*d; }' +
@@ -1213,7 +1291,7 @@ details p { padding: 0 44px 22px 0; max-width: 40em; }
     ' if(uPolos>.5){ s=dot(c,vec3(.3333))/.955; vec3 w=uWarna;' +
     '  if(uCelup<1.){ float garis=1.-uCelup*1.22+.05*halus(vUv.x*9.)+.022*halus(vUv.x*37.); float b=smoothstep(garis-.012,garis+.012,vUv.y),q=(vUv.y-garis)*34.; w=mix(uLama,uWarna,b)*(1.-.22*exp(-q*q)); }' +
     '  c=kain(w,s);' +
-    '  if(uAda>.5){ vec4 k=texture2D(uSablon,vUv); float b=clamp(pow(max(s,.01),1.5),.45,1.06)*(.985+.03*acak(floor(vUv*760.))); c=c*(1.-k.a)+k.rgb*b*.985; } }' +
+    '  if(uAda>.5){ vec4 k=texture2D(uSablon,vec2((vUv.x-.5)*uPeta.x+.5,vUv.y*uPeta.y)); float b=clamp(pow(max(s,.01),1.5),.45,1.06)*(.985+.03*acak(floor(vUv*760.))); c=c*(1.-k.a)+k.rgb*b*.985; } }' +
     ' vec3 n=normalize(vN),e=normalize(vec3(uLayar.zw,uD)-vP); float r=clamp(sinar(n)/sinar(normalize(vN0)),.34,mix(.9,1.42,smoothstep(.2,.75,dot(n,e))));' +   /* sisi yang hampir tegak lurus ke mata tidak ikut menyala */
     ' c=r<1.?c*r:c+(r-1.)*c*(1.03-c)*1.25; c*=uTerang; float tepi=pow(1.-clamp(dot(n,e),0.,1.),3.); c+=tepi*.045*r*uTerang; c+=(acak(gl_FragCoord.xy)-.5)*.014;' +
     ' gl_FragColor=vec4(clamp(c,0.,1.)*al,al); }';
@@ -1262,13 +1340,19 @@ details p { padding: 0 44px 22px 0; max-width: 40em; }
   };
   var K = W.Kain.prototype;
   K.PANJANG_KAIT = .098;                                /* jarak rel ke kerah, terhadap lebar kaos */
+  function muka(gl, g, lh, L, H, f) {                   /* satu sisi kaos: tekstur, jaring, dan bayangannya. f = yang lama, dipakai ulang */
+    var q = siluet(g, lh, L, H), dua = GL.dua(gl); f = f || {};
+    f.t = GL.tekstur(gl, g, { t: f.t, pra: true, mip: dua }); f.m = jaring(gl, q, f.m); f.b = GL.tekstur(gl, kabur(g), { t: f.b, pra: true }); f.rata = q.rata; f.L = L; f.asp = H; return f;
+  }
   K.muat = function (id, dep, bel, leher) {
     var s = this, gl = s.gl; if (s.model[id]) return s.model[id].janji;
     var m = s.model[id] = {};
-    function sisi(url, lh) { return GL.gambar(url).then(function (g) { var q = siluet(g, lh); return { t: GL.tekstur(gl, g, { pra: true, mip: GL.dua(gl) }), m: jaring(gl, q), b: GL.tekstur(gl, kabur(g), { pra: true }), rata: q.rata, asp: g.naturalHeight / g.naturalWidth }; }); }
+    function sisi(url, lh) { return GL.gambar(url).then(function (g) { var f = muka(gl, g, lh, 1, g.naturalHeight / g.naturalWidth); f.foto = g; return f; }); }
     m.janji = Promise.all([sisi(dep, leher !== false), sisi(bel, false)]).then(function (r) { m.depan = r[0]; m.belakang = r[1]; m.siap = true; return m; });
     return m.janji;
   };
+  /* ganti potongan: g = kanvas hasil W.potongKaos, atau foto aslinya */
+  K.ubah = function (id, sisi, g, L, H) { var m = this.model[id]; if (m && m.siap) muka(this.gl, g, sisi === 'depan', L, H, m[sisi]); };
   K.ukur = function (w, h) {
     var d = Math.min(window.devicePixelRatio || 1, this.batas || 2, 3000 / w), a = Math.round(w * d), b = Math.round(h * d); this.w = w; this.h = h; this.d = d;
     if (this.cv.width !== a || this.cv.height !== b) { this.cv.width = a; this.cv.height = b; return true; }
@@ -1293,7 +1377,7 @@ details p { padding: 0 44px 22px 0; max-width: 40em; }
   K.lukisBayang = function (b, kuat) {
     var m = this.model[b.id], gl = this.gl, p = this.pk; if (!m || !m.siap) return;
     this.siapkan(p, (kuat === undefined ? 1 : kuat) * this.gelap); this.isiKain(p, b); gl.disable(gl.DEPTH_TEST); gl.disable(gl.CULL_FACE); gl.depthMask(false);
-    var blk = Math.cos(b.a[0]) < 0, f = blk ? m.belakang : m.depan; gl.uniform1f(p.u.uSisi, blk ? -1 : 1); gl.uniform1f(p.u.uAsp, f.asp);
+    var blk = Math.cos(b.a[0]) < 0, f = blk ? m.belakang : m.depan; gl.uniform1f(p.u.uSisi, blk ? -1 : 1); gl.uniform1f(p.u.uLb, f.L); gl.uniform1f(p.u.uAsp, f.asp);
     this.jaringan(p, this.alas); GL.pasang(gl, p.u.uFoto, f.b, 0); gl.drawElements(gl.TRIANGLES, this.alas.n, gl.UNSIGNED_SHORT, 0); gl.depthMask(true); gl.enable(gl.DEPTH_TEST);
   };
   K.lukisBaju = function (b) {
@@ -1302,7 +1386,7 @@ details p { padding: 0 44px 22px 0; max-width: 40em; }
     gl.uniform1f(p.u.uPolos, b.warna ? 1 : 0); gl.uniform1f(p.u.uTepi, .004 + .026 * Math.pow(Math.cos(b.a[3]), 2)); if (b.warna) { gl.uniform3fv(p.u.uWarna, b.warna); gl.uniform3fv(p.u.uLama, b.lama || b.warna); gl.uniform1f(p.u.uCelup, b.celup); }
     for (var k = 0; k < 2; k++) for (var i = 0; i < 2; i++) {
       var f = i ? m.belakang : m.depan, s = b.sablon && b.sablon[i ? 'belakang' : 'depan'];
-      gl.cullFace(k ? gl.BACK : gl.FRONT); gl.uniform1f(p.u.uLuar, k); gl.uniform3fv(p.u.uDalam, f.rata); gl.uniform1f(p.u.uSisi, i ? -1 : 1); gl.uniform1f(p.u.uAsp, f.asp);
+      gl.cullFace(k ? gl.BACK : gl.FRONT); gl.uniform1f(p.u.uLuar, k); gl.uniform3fv(p.u.uDalam, f.rata); gl.uniform1f(p.u.uSisi, i ? -1 : 1); gl.uniform1f(p.u.uLb, f.L); gl.uniform1f(p.u.uAsp, f.asp); gl.uniform2f(p.u.uPeta, f.L / (b.peta || 1), f.asp / asli / (b.peta || 1));
       this.jaringan(p, f.m); GL.pasang(gl, p.u.uFoto, f.t, 0); gl.uniform1f(p.u.uAda, s ? 1 : 0); GL.pasang(gl, p.u.uSablon, s || f.t, 1);
       gl.drawElements(gl.TRIANGLES, f.m.n, gl.UNSIGNED_SHORT, 0);
     }
@@ -1460,18 +1544,18 @@ details p { padding: 0 44px 22px 0; max-width: 40em; }
 
   /* ---------- kepala: menunya selalu tampil, ikut naik saat menggulir ke bawah dan kembali saat menggulir ke atas ---------- */
   var kepala = $('kepala'), yLalu = window.scrollY, laman = '', pertama = true;
-  function atas() { kepala.classList.toggle('di-studio', laman === 'beranda' && window.scrollY < $('studio').offsetHeight - kepala.offsetHeight); }
+  function atas() { kepala.classList.toggle('di-studio', (laman === 'beranda' || laman === 'desain-baju') && window.scrollY < $('studio').offsetHeight - kepala.offsetHeight); }
   window.addEventListener('scroll', function () {
     var y = window.scrollY, d = y - yLalu; atas(); if (Math.abs(d) < 6) return;
     kepala.classList.toggle('naik', d > 0 && y > 160); yLalu = y;
   }, { passive: true });
 
   /* ---------- halaman: beranda, portofolio, FAQ. Cara order, Form pesanan, dan Kontak adalah bagian beranda yang bisa tampil sendiri ---------- */
-  var KOTAK = ['beranda', 'portofolio', 'faq'], SENDIRI = ['cara-order', 'pesan', 'kontak'];
+  var KOTAK = ['beranda', 'portofolio', 'faq'], SENDIRI = ['cara-order', 'pesan', 'kontak', 'desain-baju'];
   function rute() {
     var h = (location.hash || '').slice(1), sendiri = SENDIRI.indexOf(h) >= 0 ? h : '', v = sendiri || (KOTAK.indexOf(h) > 0 ? h : 'beranda'), kotak = sendiri ? 'beranda' : v, rumah = $('view-beranda');
     KOTAK.forEach(function (n) { $('view-' + n).hidden = n !== kotak; });
-    Array.prototype.forEach.call(rumah.children, function (c) { c.hidden = !!sendiri && c.id !== sendiri; });
+    Array.prototype.forEach.call(rumah.children, function (c) { c.hidden = !!sendiri && c.id !== (sendiri === 'desain-baju' ? 'studio' : sendiri); });
     if (v !== 'beranda') akar.setAttribute('data-laman', v); else akar.removeAttribute('data-laman');
     semua('[data-view]').forEach(function (a) { if (a.dataset.view === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     var el = v === 'beranda' && h && h !== 'top' && h !== 'beranda' ? $(h) : null, ganti = laman !== v; laman = v;
@@ -1489,10 +1573,10 @@ details p { padding: 0 44px 22px 0; max-width: 40em; }
     var h = (location.hash || '').slice(1), v = halamanDari(h);
     if (v === laman && !kemeja.classList.contains('tutup')) { rute(); return; }
     if (W.tenang.matches || document.hidden) { rute(); return; }
-    var a = document.querySelector('.menu [data-view="' + v + '"]'); $('kemeja-nama').textContent = a ? a.textContent : '';
+    var a = document.querySelector('.menu [data-view="' + v + '"]'); $('kemeja-nama').textContent = a ? a.textContent : v === 'desain-baju' ? W.t('Desain bajumu', 'Design your own') : '';
     if (kemeja.classList.contains('tutup')) { if (sudahGanti) rute(); return; }   /* menu lain diklik saat kemeja masih menutup */
     sudahGanti = false;
-    kemeja.classList.toggle('krem', laman === 'beranda'); clearTimeout(jam); kemeja.hidden = false; void kemeja.offsetWidth; kemeja.classList.add('tutup');
+    kemeja.classList.toggle('krem', laman === 'beranda' || laman === 'desain-baju'); clearTimeout(jam); kemeja.hidden = false; void kemeja.offsetWidth; kemeja.classList.add('tutup');
     jam = setTimeout(function () {
       rute(); sudahGanti = true; akar.classList.remove('masuk');
       /* baru dibuka setelah gambar di layar siap (paling lama 1,2 detik), supaya gerakannya tidak tersendat */
@@ -1654,18 +1738,151 @@ details p { padding: 0 44px 22px 0; max-width: 40em; }
 
 </script>
 <script>
-/* Studio di pembuka: kaos 3D yang warnanya, namanya, desainnya, dan kainnya diatur langsung. */
+/* Potongan kaos: foto kaos polos dipotong ulang mengikuti ukuran (cm), lalu dipakai mesin kain 3D di atas.
+   Patokannya foto asli = Oversize L 58 x 74 cm. Satuan di dalam: 1 = lebar foto asli (1200 px). */
+(function () {
+  var W = window.WPK, el = W.el, jepit = W.jepit;
+  /* lebar dan panjang dari Size Chart Wepeka.Apparel (Phase 1). Lengan belum ada di chart, jadi itu angka awal */
+  var U6 = ['S', 'M', 'L', 'XL', 'XXL', '3XL'];
+  function tabel(daftar, lebar, panjang, lengan, bukaan) { var t = {}; daftar.forEach(function (u, i) { t[u] = { lebar: lebar[i], panjang: panjang[i], lengan: lengan + (i - 2) * .5, bukaan: bukaan + (i - 2) * .5 }; }); return t; }
+  W.POTONG = [
+    { id: 'oversize', nama: 'Oversize', en: 'Oversized', item: 'Kaos oversize', t: tabel(U6, [53, 55, 58, 61, 64, 67], [70, 72, 74, 76, 78, 80], 24, 22) },
+    { id: 'normal', nama: 'Normal', en: 'Regular', item: 'Kaos regular', t: tabel(U6, [47, 50, 53, 56, 59, 62], [66, 69, 72, 74, 76, 78], 21, 18) },
+    { id: 'boxy', nama: 'Boxy', en: 'Boxy', item: 'Kaos oversize', t: tabel(U6, [54, 57, 61, 65, 68, 71], [66, 68, 70, 72, 74, 76], 23, 22) },
+    { id: 'crop', nama: 'Crop', en: 'Crop', item: 'Lainnya (tulis di catatan)', t: tabel(['XS', 'S', 'M', 'L', 'XL', 'XXL'], [43, 45, 47, 49, 51, 53], [41, 42, 43, 44, 45, 46], 17, 16) },
+    { id: 'panjang', nama: 'Lengan panjang', en: 'Long sleeve', item: 'Kaos lengan panjang', t: tabel(U6, [47, 50, 53, 56, 59, 62], [66, 69, 72, 74, 76, 78], 58, 19) }
+  ];
+  W.KOLOM_KAOS = [
+    { id: 'lebar', nama: 'Lebar badan', en: 'Body width', min: 38, maks: 90 },
+    { id: 'panjang', nama: 'Panjang badan', en: 'Body length', min: 38, maks: 100 },
+    { id: 'lengan', nama: 'Panjang lengan', en: 'Sleeve length', min: 13, maks: 65 },
+    { id: 'bukaan', nama: 'Lebar lengan', en: 'Sleeve width', min: 13, maks: 32 }
+  ];
+
+  var DASAR = { lebar: 58, panjang: 74, lengan: 24, bukaan: 22 }, TINGGI = 1.0175, ATAS = .010, CMV = .990 / 74, TENGAH = .16;
+  W.KAOS = { ATAS: ATAS, CMV: CMV, DASAR: DASAR };
+  /* titik lengan di foto: ab = garis lubang lengan dari tengah, yA = ketiak, d = arah lengan, hem = ujung lengan */
+  var F = {
+    depan: { ab: .297, y1: .102, yA: .611, d: [.556, .831], t: .4175, dalam: -.2835, luar: -.050 },
+    belakang: { ab: .281, y1: .102, yA: .621, d: [.5246, .8513], t: .4375, dalam: -.2710, luar: -.039 }
+  };
+  function halus(t) { t = jepit(t, 0, 1); return t * t * (3 - 2 * t); }
+  function sama(u) { return Math.abs(u.lebar - DASAR.lebar) + Math.abs(u.panjang - DASAR.panjang) + Math.abs(u.lengan - DASAR.lengan) + Math.abs(u.bukaan - DASAR.bukaan) < .01; }
+
+  /* letak titik-titik penting setelah ukurannya diubah */
+  W.titikKaos = function (u, sisi) {
+    var f = F[sisi || 'depan'], ab = f.ab * u.lebar / DASAR.lebar, hem = ATAS + u.panjang * CMV, yB = hem - .05;
+    var k = Math.min(u.bukaan / DASAR.bukaan, (yB - .07 - f.y1) / (f.yA - f.y1)), E = (u.lengan - DASAR.lengan) * .0128;
+    var T = Math.max(f.t + E, .16 * k + .09), miring = .24 * halus((u.lengan - 28) / 26), lancip = 1 - .46 * halus((u.lengan - 30) / 28);
+    var c = Math.cos(miring), s = Math.sin(miring), d = [f.d[0] * c - f.d[1] * s, f.d[1] * c + f.d[0] * s], n = [d[1], -d[0]];
+    function di(t, sm) { return [ab + d[0] * t + n[0] * sm, f.y1 + d[1] * t + n[1] * sm]; }
+    var sl = f.luar * k, sd = sl + (f.dalam - f.luar) * k * lancip;
+    return { f: f, ab: ab, hem: hem, yB: yB, yA: f.y1 + (f.yA - f.y1) * k, k: k, T: T, d: d, n: n, lancip: lancip, di: di, luar: di(T, sl), dalam: di(T, sd), bahu: [ab, f.y1], sl: sl, sd: sd };
+  };
+  /* kanvas yang dibutuhkan supaya seluruh kaos muat; L = lebar, H = tinggi, sama untuk dua sisi */
+  W.bidangKaos = function (u) {
+    if (sama(u)) return { L: 1, H: TINGGI };
+    var a = W.titikKaos(u, 'depan'), b = W.titikKaos(u, 'belakang');
+    return { L: Math.max(1, 2 * Math.max(a.luar[0], a.dalam[0], b.luar[0], b.dalam[0], a.ab + .02) + .03), H: Math.max(TINGGI, a.hem + .0175, a.luar[1] + .02, a.dalam[1] + .02, b.dalam[1] + .02) };
+  };
+
+  var lembar = {};                       /* lengan yang sudah diluruskan, sekali saja per foto */
+  var T0 = -.14, T1 = .52, S0 = .14;
+  function lengan(img, sisi, kiri) {
+    var id = sisi + (kiri ? 'l' : 'r'); if (lembar[id] && lembar[id].dari === img) return lembar[id];
+    var f = F[sisi], S1 = f.dalam - .006, P = img.naturalWidth || img.width, c = el('canvas'), x, d = f.d, n = [d[1], -d[0]], sx = .5 + f.ab, sy = f.y1;
+    c.width = Math.ceil((T1 - T0) * P); c.height = Math.ceil((S0 - S1) * P); x = c.getContext('2d'); x.imageSmoothingQuality = 'high';
+    var e = -(sx * d[0] + sy * d[1]) - T0, g = (sx * n[0] + sy * n[1]) + S0;
+    if (kiri) x.setTransform(-d[0], n[0], d[1], -n[1], (d[0] + e) * P, (-n[0] + g) * P); else x.setTransform(d[0], -n[0], d[1], -n[1], e * P, g * P);
+    var v = kiri ? -1 : 1; x.beginPath(); [[-.012, -.1], [-.012, .13], [-.17, .46], [-.17, 1.1], [.3, 1.1], [.3, -.1]].forEach(function (q, i) { x[i ? 'lineTo' : 'moveTo']((.5 + v * (f.ab + q[0])) * P, q[1] * P); }); x.clip();   /* bahu dipotong di garis lengan supaya tidak nongol di kaos lebar */
+    x.drawImage(img, 0, 0, P, (img.naturalHeight || img.height));
+    /* di pojok ketiak ada sisa kain badan yang ikut terfoto: dibuang mulai dari lekuk kelimnya */
+    x.setTransform(1, 0, 0, 1, 0, 0); var hb = Math.round(.05 * P), t0 = Math.round((f.t - .09 - T0) * P), lw = c.width - t0, px = x.getImageData(t0, c.height - hb, lw, hb).data, ujung = 1e9, di = 0, i, j;
+    for (j = 2; j < hb - 2; j++) { for (i = lw - 1; i > 0 && px[((hb - 1 - j) * lw + i) * 4 + 3] < 128; i--); if (i > 4 && i < ujung) { ujung = i; di = j; } }
+    if (ujung < 1e9) x.clearRect(t0 + ujung, c.height - di - 1, lw, di + 1);
+    c.dari = img; c.P = P; c.S1 = S1; return (lembar[id] = c);
+  }
+
+  /* potong satu sisi. P = piksel per satuan, ke = kanvas yang dipakai ulang */
+  W.potongKaos = function (img, sisi, u, P, ke) {
+    var B = W.bidangKaos(u), c = ke || el('canvas'), w = Math.round(B.L * P), h = Math.round(B.H * P); if (c.width !== w) c.width = w; if (c.height !== h) c.height = h;
+    var x = c.getContext('2d'), g = W.titikKaos(u, sisi), f = g.f, A = img.naturalWidth || img.width, X0 = B.L / 2; x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, w, h); x.imageSmoothingQuality = 'high'; x.globalCompositeOperation = 'source-over';
+    /* lengan dulu, badan menutup di atasnya */
+    var tc = f.t - .20, ts = f.t - .045, k = g.k, tc2 = tc * k, ts2 = g.T - .045;
+    [false, true].forEach(function (kiri) {
+      var q = lengan(img, sisi, kiri), v = kiri ? -1 : 1; x.setTransform(v * g.d[0] * P, g.d[1] * P, -v * g.d[1] * P, g.d[0] * P, (X0 + v * g.bahu[0]) * P, g.bahu[1] * P);
+      function bilah(a, b, a2, b2, r) {       /* potongan lengan a..b digambar di a2..b2, lebarnya r kali terhadap garis luar */
+        var at = g.sl + (S0 - f.luar) * k * r, bw = g.sl + (q.S1 - f.luar) * k * r; x.drawImage(q, (a - T0) * q.P, 0, (b - a) * q.P, q.height, a2, -at, b2 - a2, at - bw);
+      }
+      bilah(T0, tc + .002, T0 * k, tc2 + .002 * k, 1);
+      var n = g.lancip < .995 ? Math.max(6, Math.ceil((ts2 - tc2) * P / 3)) : 1, i, lebih = 1.2 / P;
+      for (i = 0; i < n; i++) { var a = i / n, b = (i + 1) / n, r = 1 + (g.lancip - 1) * halus((a + b) / 2); bilah(tc + (ts - tc) * a, tc + (ts - tc) * b, tc2 + (ts2 - tc2) * a, tc2 + (ts2 - tc2) * b + lebih, r); }
+      bilah(ts, T1, ts2, ts2 + T1 - ts, g.lancip);
+      if (g.T > f.t + .02) {                  /* sisi bawah lengan yang baru kelihatan diberi bayangan tipis supaya tidak rata */
+        x.globalCompositeOperation = 'source-atop'; var y0 = -g.sd, gr = x.createLinearGradient(0, y0 - .05, 0, y0 + .004); gr.addColorStop(0, 'rgba(20,20,20,0)'); gr.addColorStop(1, 'rgba(20,20,20,.17)'); x.fillStyle = gr; x.fillRect(tc2, y0 - .05, g.T - tc2, .06); x.globalCompositeOperation = 'source-over';
+      }
+    });
+    /* badan: kerah tetap, bahu melebar, badan memanjang, kelim tetap */
+    x.setTransform(P, 0, 0, P, X0 * P, 0);
+    var y = [0, .15, f.yA, .95, TINGGI], y2 = [0, .15, g.yA, g.yB, g.hem + .0175], j, n2, m, kx = u.lebar / DASAR.lebar, tipis = 1.2 / P;
+    for (j = 0; j < 4; j++) { n2 = j === 0 || j === 3 ? 1 : j === 1 ? 26 : 1; for (m = 0; m < n2; m++) {
+      var a = y[j] + (y[j + 1] - y[j]) * m / n2, b = y[j] + (y[j + 1] - y[j]) * (m + 1) / n2, a2 = y2[j] + (y2[j + 1] - y2[j]) * m / n2, b2 = y2[j] + (y2[j + 1] - y2[j]) * (m + 1) / n2 + (j < 3 ? tipis : 0);
+      var kc = 1 + (kx - 1) * halus(((a + b) / 2 - .15) / .30), t2 = TENGAH * kc, ks = (g.ab - t2) / (f.ab - TENGAH), lb = a >= f.yA - .001 ? f.ab + .03 : f.ab, ab2 = t2 + (lb - TENGAH) * ks;
+      x.drawImage(img, (.5 - TENGAH) * A, a * A, 2 * TENGAH * A, (b - a) * A, -t2, a2, 2 * t2, b2 - a2);
+      x.drawImage(img, (.5 + TENGAH) * A, a * A, (lb - TENGAH) * A, (b - a) * A, t2 - tipis / 2, a2, ab2 - t2 + tipis / 2, b2 - a2);
+      x.drawImage(img, (.5 - lb) * A, a * A, (lb - TENGAH) * A, (b - a) * A, -ab2, a2, ab2 - t2 + tipis / 2, b2 - a2);
+    } }
+    x.setTransform(1, 0, 0, 1, 0, 0); c.L = B.L; c.H = B.H; return c;
+  };
+  W.kaosAsli = sama;
+
+  /* kantong kaos: digambar di bidang sablon, ukurannya cm. x dari tengah, y dari bahu. a = 1 kiri pemakai, -1 kanan */
+  function bentuk(k, tutup) {
+    var l = k.l, h = tutup ? jepit(k.t * .4, 4, 6) : k.t, r = Math.min(2.2, l / 4), s = Math.min(2, l / 4), j = tutup ? k.tutup : k.bentuk, t = [[0, 0], [l, 0]], i;
+    if (j === 'lancip') t.push([l, h - 1.7], [l / 2, h], [0, h - 1.7]);
+    else if (j === 'serong') t.push([l, h - s], [l - s, h], [s, h], [0, h - s]);
+    else if (j === 'bulat') { for (i = 0; i <= 8; i++) t.push([l - r + r * Math.cos(i / 16 * Math.PI), h - r + r * Math.sin(i / 16 * Math.PI)]); for (i = 8; i >= 0; i--) t.push([r - r * Math.cos(i / 16 * Math.PI), h - r + r * Math.sin(i / 16 * Math.PI)]); }
+    else t.push([l, h], [0, h]);
+    return t;
+  }
+  function kecilkan(t, e) { var a = 1e9, b = -1e9, c = 1e9, d = -1e9; t.forEach(function (q) { a = Math.min(a, q[0]); b = Math.max(b, q[0]); c = Math.min(c, q[1]); d = Math.max(d, q[1]); }); var mx = (a + b) / 2, my = (c + d) / 2, kx = 1 - 2 * e / (b - a), ky = 1 - 2 * e / (d - c); return t.map(function (q) { return [mx + (q[0] - mx) * kx, my + (q[1] - my) * ky]; }); }
+  W.lukisSaku = function (x, k, a, hex, px) {          /* px = piksel per cm, hanya untuk bayangan */
+    var c = .01, tua = W.hexRgb(hex).reduce(function (p, v, i) { return p + v * [.3, .59, .11][i]; }, 0) < .42, benang = tua ? 'rgba(255,255,255,.50)' : 'rgba(20,20,20,.58)';
+    function jalur(t) { x.beginPath(); t.forEach(function (q, i) { x[i ? 'lineTo' : 'moveTo'](q[0], q[1]); }); x.closePath(); }
+    function lembar(t, naik) {
+      x.save(); x.shadowColor = 'rgba(0,0,0,' + (tua ? .75 : .55) + ')'; x.shadowBlur = 1.15 * px * naik; x.shadowOffsetX = -.28 * px * naik; x.shadowOffsetY = .42 * px * naik; x.fillStyle = hex; jalur(t); x.fill(); x.restore();
+      x.save(); jalur(t); x.clip(); x.lineJoin = 'round';
+      x.strokeStyle = 'rgba(0,0,0,' + (tua ? .42 : .30) + ')'; x.lineWidth = .44; x.stroke(); x.strokeStyle = tua ? 'rgba(255,255,255,.16)' : 'rgba(255,255,255,.55)'; x.lineWidth = .16; x.beginPath(); x.moveTo(t[0][0], t[0][1] + .2); x.lineTo(t[1][0], t[1][1] + .2); x.stroke(); x.restore();
+      x.save(); x.setLineDash([.34, .15]); x.lineWidth = .12; x.strokeStyle = benang; x.lineJoin = 'round'; [.32, .88].forEach(function (e) { jalur(kecilkan(t, e)); x.stroke(); }); x.restore();
+    }
+    x.save(); x.translate(.5 + (a > 0 ? k.x : -k.x - k.l) * c, ATAS + k.y * CMV); x.scale(c, c);
+    lembar(bentuk(k), 1);
+    if (k.tutup === 'tanpa') { x.save(); x.setLineDash([.34, .15]); x.lineWidth = .12; x.strokeStyle = benang; x.beginPath(); x.moveTo(.4, 2.5); x.lineTo(k.l - .4, 2.5); x.stroke(); x.setLineDash([]); x.strokeStyle = 'rgba(0,0,0,' + (tua ? .65 : .50) + ')'; x.lineWidth = .2; x.beginPath(); x.moveTo(0, 0); x.lineTo(k.l, 0); x.stroke(); x.restore(); }
+    else {
+      x.save(); x.translate(0, -1.5); lembar(bentuk(k, true), 1.15); var h = jepit(k.t * .4, 4, 6) - 1.9; x.translate(k.l / 2, h);
+      x.shadowColor = 'rgba(0,0,0,.45)'; x.shadowBlur = .3 * px; x.shadowOffsetY = .12 * px; x.fillStyle = tua ? '#26282d' : '#f3efe6'; x.beginPath(); x.arc(0, 0, .62, 0, 7); x.fill(); x.shadowColor = 'transparent'; x.strokeStyle = tua ? 'rgba(255,255,255,.28)' : 'rgba(0,0,0,.22)'; x.lineWidth = .07; x.beginPath(); x.arc(0, 0, .44, 0, 7); x.stroke();
+      x.fillStyle = 'rgba(0,0,0,.6)'; [[-.15, -.15], [.15, -.15], [-.15, .15], [.15, .15]].forEach(function (q) { x.beginPath(); x.arc(q[0], q[1], .075, 0, 7); x.fill(); }); x.restore();
+    }
+    x.restore();
+  };
+})();
+
+</script>
+<script>
+/* Studio di pembuka: kaos, kemeja, atau work shirt 3D. Ukuran, model, kantong, warna, nama, desain, dan kainnya diatur langsung. */
 (function () {
   var W = window.WPK, $ = W.$, jepit = W.jepit, el = W.el, sek = $('studio'), stage = $('stage'), PI = Math.PI;
   var CM = 100;                                   /* lebar gambar kaos penuh kira-kira 100 cm (dada oversize L sekitar 58 cm) */
-  var S = { sisi: 'depan', hex: '#F4EFE4', nama: ['Broken White', 'Broken White'], kain: 1, desain: { depan: null, belakang: null } };
+  var S = { sisi: 'depan', hex: '#F4EFE4', nama: ['Broken White', 'Broken White'], kain: 1, desain: { depan: null, belakang: null }, baju: 'kaos', orang: null };
   var LETAK = {
     depan: [['Dada tengah', 'Center chest', .5, .31, .30], ['Dada kiri', 'Left chest', .615, .27, .11], ['Dada kanan', 'Right chest', .385, .27, .11], ['Tengah besar', 'Large center', .5, .43, .42]],
     belakang: [['Punggung besar', 'Large back', .5, .41, .46], ['Punggung atas', 'Upper back', .5, .23, .32], ['Tengkuk', 'Nape', .5, .115, .11]]
   };
   function ukuranCm(v) { return Math.round(v * CM); }
   function kabar(id, t) { $(id).textContent = t || ''; }
-  function kini() { return S.desain[S.sisi]; }
+  var relKotor = true;
+  function kini() { return desainDi(S.sisi); }
+  function desainDi(s) { var d = S.desain[s]; return d && d.contoh && s === 'depan' && (S.baju !== 'kaos' || kaos.kantong.length) ? null : d; }   /* logo contoh di depan cuma untuk kaos yang belum berkantong */
   function terangnya(h) { return W.hexRgb(h).map(function (v) { return v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); }).reduce(function (a, v, i) { return a + v * [.2126, .7152, .0722][i]; }, 0); }
   function kontras(a, b) { a = terangnya(a); b = terangnya(b); return (Math.max(a, b) + .05) / (Math.min(a, b) + .05); }
 
@@ -1679,12 +1896,42 @@ details p { padding: 0 44px 22px 0; max-width: 40em; }
     var r = sek.getBoundingClientRect(), s = stage.getBoundingClientRect(); if (!r.width) return;
     if (pakai3D) { K.ukur(r.width, r.height); }
     L.x = s.left - r.left + s.width / 2; L.y = s.top - r.top; L.w = r.width; L.h = r.height;
-    b.S = Math.min(s.width * 1.02, (s.height - 8) / 1.125); b.y = L.y;
-    if (pakai3D) rel = K.rel(-500, r.width + 500, Math.max(6, b.S * .014));
+    b.S = besar(); b.y = L.y; relKotor = true; if (B3) B3.tata({ w: r.width, h: r.height, x: L.x, y: L.y, sw: s.width, sh: s.height, kait: S.orang ? 0 : KAIT() });
+    L.rl = Math.min(s.width * .5 - 10, Math.max(290, b.S * .6)); if (pakai3D) rel = aplikasi() ? K.rel(L.x - L.rl, L.x + L.rl, Math.max(5, b.S * .011)) : K.rel(-500, r.width + 500, Math.max(6, b.S * .014));
     if (!masuk) { b.x = L.x + r.width * (W.tenang.matches ? 0 : .34); b.taruh(); masuk = 1; }
-    sek.style.setProperty('--S', b.S + 'px'); sek.style.setProperty('--sx', L.x + 'px'); sek.style.setProperty('--sy', (L.y + K.PANJANG_KAIT * b.S) + 'px');
+    sek.style.setProperty('--S', b.S + 'px'); sek.style.setProperty('--sx', L.x + 'px'); sek.style.setProperty('--sy', (L.y + K.PANJANG_KAIT * b.S) + 'px'); sek.style.setProperty('--ly', L.y + 'px'); sek.style.setProperty('--rl', L.rl + 'px'); lukisRuang();
   }
-  function lampu() { var redup = !W.lampu(), latar = sek.classList.contains('latar-terang'); K.terang = redup ? .86 : 1; K.gelap = redup ? .5 : latar ? .24 : .38; K.sekitar = latar ? [.88, .88, .87] : redup ? [.5, .1, .08] : [.88, .22, .18]; }
+  /* ruang studio foto: kotak 3D dengan dinding, lantai mengilap, dan langit-langit. Cahaya tiap titik dihitung dari lampu-lampunya, jadi sudutnya benar di layar mana pun. Satuannya meter, kamera di titik nol, bajunya 3,2 m di depan kamera. */
+  var kunciRuang = '', bintik = null;
+  function lukisRuang() {
+    if (!aplikasi() || !L.w) return; var T = W.lampu(), cv = $('ruang'), rig = $('rig'), H = stage.offsetHeight, kunci = [L.w, L.h, L.x, L.y, H, T].map(Math.round).join(); if (kunci === kunciRuang || !rig.offsetWidth) return; kunciRuang = kunci;
+    var q = 4, w = Math.ceil(L.w / q), h = Math.ceil(L.h / q), a = el('canvas'), x, im, d, i = 0, j, k, n, hp = L.w < 760, f = H / 1.28 * 3.2, yH = L.y + H * .42, Z = 12, lantai = -1.3, atap = 2.95, xr = hp ? 4.6 : (L.w * .97 - L.x) / f * Z, xl = hp ? -4.6 : -(L.x + L.w * .06) / f * Z;
+    function halus(a, b, v) { v = jepit((v - a) / (b - a), 0, 1); return v * v * (3 - 2 * v); }
+    function lampuRuang(p, ke, kuat, dalam, luar) { var v = [ke[0] - p[0], ke[1] - p[1], ke[2] - p[2]], l = Math.hypot(v[0], v[1], v[2]); return { p: p, v: [v[0] / l, v[1] / l, v[2] / l], k: kuat, d: Math.cos(dalam), l: Math.cos(luar) }; }
+    /* tiga lampu di atas baju, lalu deretan lampu yang menyapu dinding belakang */
+    var D = [lampuRuang([0, 2.6, 3.2], [0, -1.3, 3.7], 9, .24, .50), lampuRuang([-1.9, 2.6, 3.2], [.3, -1.3, 4.2], 3.4, .16, .40), lampuRuang([1.9, 2.6, 3.2], [-.3, -1.3, 4.2], 3.4, .16, .40)], B = []; for (n = -6; n <= 6; n++) if (n * 2.5 > xl + .4 && n * 2.5 < xr - .4) { B.push(lampuRuang([n * 2.5, 2.9, 10], [n * 2.5, .1, Z], n ? 2.3 : 4.2, n ? .18 : .34, n ? .72 : 1)); D.push(lampuRuang([n * 2.5, 2.9, 7.4], [n * 2.5, -1.3, 7.6], 2.2, .12, .46)); }
+    function sinar(s, X, Y, V, nx, ny, nz) { var e = 0; for (var i = 0; i < s.length; i++) { var q = s[i], a = X - q.p[0], b = Y - q.p[1], c = V - q.p[2], l = Math.sqrt(a * a + b * b + c * c), m = (a * q.v[0] + b * q.v[1] + c * q.v[2]) / l; if (m <= q.l) continue; var g = -(a * nx + b * ny + c * nz) / l; if (g > 0) e += q.k * halus(q.l, q.d, m) * g / (l * l); } return e; }
+    var rata = T ? .74 : .0035, pekat = T ? .17 : .20, albL = T ? .80 : .5;
+    function dinding(X, Y) { var sudut = Math.min(1, .55 + .45 * halus(0, 1.6, Math.min(X - xl, xr - X, Y - lantai, atap - Y))); return (rata + pekat * sinar(B, X, Y, Z, 0, 0, -1)) * sudut; }
+    a.width = w; a.height = h; x = a.getContext('2d'); im = x.createImageData(w, h); d = im.data;
+    var lp = [].map.call(rig.querySelectorAll('img'), function (g, i) { var X = g.offsetLeft + g.offsetWidth * [.6875, .5, .3125][i], Y = rig.offsetTop + g.offsetTop + g.offsetHeight * .8, tx = L.x, ty = i === 1 ? L.y + H * 1.1 : L.y + H * .55, l = Math.hypot(tx - X, ty - Y); return { x: X, y: Y, u: (tx - X) / l, v: (ty - Y) / l, l: l, r: g.offsetWidth * .36, s: (i === 1 ? H * .47 : H * .27) / l, k: (i === 1 ? 1 : .62) * (T ? .62 : .30) }; });
+    for (j = 0; j < h; j++) for (k = 0; k < w; k++) {
+      var X = (k + .5) * q, Y = (j + .5) * q, rx = (X - L.x) / f, ry = (yH - Y) / f, t = Z, sisi = 0, tt; if (ry < 0 && (tt = lantai / ry) < t) { t = tt; sisi = 1; } if (ry > 0 && (tt = atap / ry) < t) { t = tt; sisi = 2; } if (rx > 0 && (tt = xr / rx) < t) { t = tt; sisi = 3; } if (rx < 0 && (tt = xl / rx) < t) { t = tt; sisi = 4; }
+      var px = rx * t, py = ry * t, v;
+      if (!sisi) v = dinding(px, py);
+      else if (sisi === 1) { /* lantai: cahaya lampu atas + pantulan dinding belakang */
+        v = (rata * (.55 + .45 * halus(0, 2, Z - t)) + pekat * .9 * sinar(D, px, lantai, t, 0, 1, 0)) * albL; var c = -ry / Math.sqrt(1 + rx * rx + ry * ry), yb = lantai - ry * (Z - t), xb = jepit(rx * Z, xl, xr); if (yb < atap) v += dinding(xb, yb) * (.05 + .5 * Math.pow(1 - c, 5)); }
+      else if (sisi === 2) v = rata * (T ? .96 : .7) * (.86 + .14 * halus(0, 5, Z - t));
+      else v = (rata * .78 + pekat * .5 * sinar(D, sisi === 3 ? xr : xl, py, t, sisi === 3 ? -1 : 1, 0, 0)) * (.7 + .3 * halus(0, 1.6, Math.min(py - lantai, atap - py)));
+      v = 255 * Math.pow(Math.min(1, v), 1 / 2.2); var sorot = 0;
+      for (n = 0; n < 3; n++) { var b = lp[n], bx = X - b.x, by = Y - b.y, sb = bx * b.u + by * b.v; if (sb <= 0) continue; sorot += b.k * (1 - halus(.45, 1.02, Math.abs(bx * b.v - by * b.u) / (b.r + sb * b.s))) * halus(0, 10, sb) * Math.pow(1 - jepit(sb / b.l / 1.12, 0, 1), 1.3); }
+      sorot = Math.min(.9, sorot); d[i++] = v + (255 - v) * sorot; d[i++] = v + (251 - v) * sorot; d[i++] = v + (243 - v) * sorot; d[i++] = 255;
+    }
+    x.putImageData(im, 0, 0); cv.width = L.w; cv.height = L.h; x = cv.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(a, 0, 0, w * q, h * q);
+    if (!bintik) { bintik = el('canvas'); bintik.width = bintik.height = 160; var z = bintik.getContext('2d'), m = z.createImageData(160, 160); for (i = 0; i < m.data.length; i += 4) { m.data[i] = m.data[i + 1] = m.data[i + 2] = Math.random() < .5 ? 0 : 255; m.data[i + 3] = Math.random() * 7; } z.putImageData(m, 0, 0); }
+    x.fillStyle = x.createPattern(bintik, 'repeat'); x.fillRect(0, 0, L.w, L.h);          /* bintik halus supaya gradasinya tidak bergaris */
+  }
+  function lampu() { var redup = !W.lampu(), latar = sek.classList.contains('latar-terang'); if (aplikasi()) { K.L = [.14, -.74, .66]; K.terang = redup ? 1.04 : 1.02; K.gelap = .0001; K.sekitar = redup ? [.42, .41, .40] : [.9, .9, .89]; relKotor = true; return; } K.L = [.46, -.52, .72]; K.terang = redup ? .86 : 1; K.gelap = redup ? .5 : latar ? .24 : .38; K.sekitar = latar ? [.88, .88, .87] : redup ? [.5, .1, .08] : [.88, .22, .18]; relKotor = true; }
 
   /* ---------- sablon: nama atau gambar di tiap sisi ---------- */
   /* logo contoh: merah, atau krem kalau kaosnya sendiri merah */
@@ -1695,11 +1942,22 @@ details p { padding: 0 44px 22px 0; max-width: 40em; }
     return krem;
   }
   function catSablon(s, waktu) {
-    var c = kanvas[s], x = c.getContext('2d'), d = S.desain[s], u = c.width, asp = 1221 / 1200; x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, u, u);
-    if (!d) return false;
-    var im = d.contoh ? logoContoh(d.img) : d.img, jalan = false; if (d.papan) { jalan = d.papan.cat(waktu, tintaKain()); im = d.papan.cv; if (!jalan) d.kotak = tepi(im); }
-    x.imageSmoothingQuality = 'high'; x.scale(u, u / asp); x.translate(d.cx, d.cy * asp); x.rotate(d.rot * PI / 180); x.drawImage(im, -d.w / 2, -d.w / d.ar / 2, d.w, d.w / d.ar);
+    var c = kanvas[s], x = c.getContext('2d'), d = desainDi(s), u = c.width, asp = 1221 / 1200, R = b.peta || 1, jalan = false; x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, u, u);
+    /* kanvas menutup bidang selebar R: 1 untuk ukuran biasa, lebih kalau kaosnya dipanjangkan */
+    x.imageSmoothingQuality = 'high'; x.setTransform(u / R, 0, 0, u / R / asp, (1 - 1 / R) / 2 * u, 0);
+    if (R !== 1) x.translate(-.5 + .5, 0);
+    if (s === 'depan') pecah(kaos.kantong).forEach(function (k) { W.lukisSaku(x, k, k.sisi === 'kiri' ? 1 : -1, kaos.beda ? kaos.warna2 : S.hex, u / R * .01); });
+    if (!d) return false; var im = gambarDesain(d, waktu); jalan = d.jalan;
+    x.translate(d.cx, d.cy * asp); x.rotate(d.rot * PI / 180); x.drawImage(im, -d.w / 2, -d.w / d.ar / 2, d.w, d.w / d.ar);
     return jalan;
+  }
+  function gambarDesain(d, waktu) { d.jalan = false; if (!d.papan) return d.contoh ? logoContoh(d.img) : d.img; d.jalan = d.papan.cat(waktu, tintaKain()); if (!d.jalan) d.kotak = tepi(d.papan.cv); return d.papan.cv; }
+  function isiSisi(s) { return !!desainDi(s) || s === 'depan' && kaos.kantong.length > 0; }
+  /* desain yang sama ditempel di kemeja 3D */
+  function tempel3D(s, t) {
+    var d = desainDi(s); if (!d) { B3.pasangDesain(s, null); return false; }
+    var im = gambarDesain(d, t); if (!(im instanceof HTMLCanvasElement)) { if (!d.kv) { var a = im.naturalWidth || 600, z = im.naturalHeight || 600, k = Math.min(1, 1400 / Math.max(a, z)); d.kv = el('canvas'); d.kv.width = Math.max(1, Math.round(a * k)); d.kv.height = Math.max(1, Math.round(z * k)); d.kv.getContext('2d').drawImage(im, 0, 0, d.kv.width, d.kv.height); } im = d.kv; }
+    B3.pasangDesain(s, { sumber: im, segar: !!d.papan, x: (d.cx - .5) * 100, y: (d.cy - UK.ATAS / 1.0175) / SKY, l: d.w * 100, t: d.w * 100 / d.ar, putar: d.rot * PI / 180 }); return d.jalan;
   }
   /* tinta yang nyaris sewarna dengan kainnya dicetak arang di kain terang, atau putih di kain gelap */
   function tintaKain() { var h = W.tintaHex(), g = terangnya(S.hex) > .3; return kontras(h, S.hex) >= 1.35 ? h : g ? '#1E1E1E' : '#F4EFE4'; }
@@ -1712,52 +1970,78 @@ details p { padding: 0 44px 22px 0; max-width: 40em; }
   }
   function gambar(s) { kotor[s || S.sisi] = true; }
 
+  function t3() { return D !== kaos || !!S.orang; }   /* digambar oleh studio/baju3d.js: kemeja, work shirt, dan kaos yang dipakai manekin */
   function lukis(dt, t) {
+    if (t3()) {
+      ['depan', 'belakang'].forEach(function (s) { if (kotor[s]) kotor[s] = tempel3D(s, t); });
+      if (B3.gambar(dt, !!g) || relKotor) {             /* kemejanya digantung di rel yang sama, kaitnya dari balik kerah */
+        relKotor = false; var kk = (KAIT() + 16) / K.PANJANG_KAIT; if (pakai3D) { K.dinding = -b.S * .24; K.mulai(L.x * .5 + L.w * .25, L.h * .5); if (!S.orang) { K.bayangRel(rel, 0, L.y, 0); K.lukisPipa(rel, 0, L.y, 0, 0, 1); K.lukisPipa(K.kait, L.x, L.y + KAIT() + 16, 0, 1.25 + B3.sudut, kk); } }
+      }
+      bingkai(); lukisGaris(); lukisBingkaiSaku(); return;
+    }
+    jalanKe(dt); if (jahitUlang && pakai3D) { var cepat = !!menuju || !!g && g.jenis === 'cm'; if (jahit(cepat ? 620 : 1200)) jahitUlang = cepat && !menuju ? false : !!menuju; if (cepat && !menuju) perluHalus = true; }
+    if (perluHalus && !g && !menuju) { perluHalus = false; jahit(1200); }
+    if (pakai3D) { var B = besar(); if (!g && Math.abs(b.S - B) > .2) b.S += (B - b.S) * (1 - Math.exp(-dt * 6)); }
     ['depan', 'belakang'].forEach(function (s) {
-      if (!kotor[s]) return; kotor[s] = catSablon(s, t); if (!pakai3D) return;
-      if (S.desain[s]) { tex[s] = K.sablon(kanvas[s], tex[s]); b.sablon = b.sablon || {}; b.sablon[s] = tex[s]; } else if (b.sablon) b.sablon[s] = null;
+      if (!kotor[s]) return; var n = s === 'depan' && kaos.kantong.length && !g && !menuju ? 2048 : 1024, c = kanvas[s]; if (c.width !== n) c.width = c.height = n;
+      kotor[s] = catSablon(s, t); if (!pakai3D) return;
+      if (isiSisi(s)) { tex[s] = K.sablon(c, tex[s]); b.sablon = b.sablon || {}; b.sablon[s] = tex[s]; } else if (b.sablon) b.sablon[s] = null;
     });
     if (!pakai3D) return;
     b.x += (L.x - b.x) * (1 - Math.exp(-dt * 2.6));
     if (celupJalan) { b.celup = Math.min(1, b.celup + dt / 1.05); if (b.celup >= 1) celupJalan = false; }
-    b.angin = W.tenang.matches ? 0 : aturan() ? .22 : .7; b.gerak(dt);
+    b.angin = W.tenang.matches ? 0 : !$('tp-ukuran').hidden || !$('tp-kantong').hidden ? .12 : aturan() ? .22 : .7; b.gerak(dt);
     K.dinding = -b.S * .24; K.mulai(L.x * .5 + L.w * .25, L.h * .5); K.bayangRel(rel, 0, b.y, 0); K.lukisBayang(b); K.lukisPipa(rel, 0, b.y, 0, 0, 1); K.lukisBaju(b);
-    bingkai();
+    bingkai(); lukisGaris(); lukisBingkaiSaku();
   }
-  var ad = W.adegan(sek, lukis); ad.berat = function () { if ((K.batas || 2) > 1) { K.batas = Math.max(1, (K.batas || Math.min(2, window.devicePixelRatio)) - .5); tata(); } };
+  var perluHalus = false;
+  function KAIT() { return stage.offsetHeight < 420 ? 30 : 42; }
+  var ad = W.adegan(sek, lukis); ad.berat = function () { if (B3 && t3()) { if (B3.batas > 1) { B3.batas = 1; tata(); } return; } if ((K.batas || 2) > 1) { K.batas = Math.max(1, (K.batas || Math.min(2, window.devicePixelRatio)) - .5); tata(); } };
 
   /* ---------- bingkai desain di atas kaos ---------- */
   function aturan() { return !$('tp-desain').hidden || !$('tp-nama').hidden; }
-  function menghadap() { return Math.cos(b.a[3] - (S.sisi === 'depan' ? 0 : PI)) > .93; }
-  function titik(u, v) { return [b.X[3] + (u - .5) * b.S - (L.x - stage.offsetWidth / 2), K.PANJANG_KAIT * b.S + v * 1.0175 * b.S]; }
+  function menghadap() { return Math.cos((!t3() ? b.a[3] : B3.sudut) - (S.sisi === 'depan' ? 0 : PI)) > .93; }
+  function satuan() { return !t3() ? b.S : B3.px * 100; }
+  function titik(u, v) { if (t3()) { var q = B3.titik(S.sisi, (u - .5) * 100, (v - UK.ATAS / 1.0175) / SKY); return [q[0] - (L.x - stage.offsetWidth / 2), q[1] - L.y]; } return [b.X[3] + (u - .5) * b.S - (L.x - stage.offsetWidth / 2), K.PANJANG_KAIT * b.S + v * 1.0175 * b.S]; }
   function bingkai() {
-    var d = kini(), f = $('bingkai'), ada = !!d && aturan() && menghadap(); if (f.hidden === ada) f.hidden = !ada; if (!ada) return;
+    var d = kini(), f = $('bingkai'), ada = !!d && aturan() && menghadap() && (!t3() || !!B3.K.H); if (f.hidden === ada) f.hidden = !ada; if (!ada) return;
     var k = d.papan && d.kotak || [0, 0, 1, 1], ox = ((k[0] + k[2]) / 2 - .5) * d.w, oy = ((k[1] + k[3]) / 2 - .5) * d.w / d.ar, r = d.rot * PI / 180;
-    var p = titik(d.cx + ox * Math.cos(r) - oy * Math.sin(r), d.cy + (ox * Math.sin(r) + oy * Math.cos(r)) / 1.0175); f.style.width = d.w * b.S * (k[2] - k[0]) + 'px'; f.style.height = d.w / d.ar * b.S * (k[3] - k[1]) + 'px';
+    var p = titik(d.cx + ox * Math.cos(r) - oy * Math.sin(r), d.cy + (ox * Math.sin(r) + oy * Math.cos(r)) / 1.0175); f.style.width = d.w * satuan() * (k[2] - k[0]) + 'px'; f.style.height = d.w / d.ar * satuan() * (k[3] - k[1]) + 'px';
     f.style.transform = 'translate(' + p[0].toFixed(1) + 'px,' + p[1].toFixed(1) + 'px) translate(-50%,-50%) rotate(' + d.rot + 'deg)';
   }
-  function keUv(e) { var r = stage.getBoundingClientRect(), a = titik(0, 0); return [(e.clientX - r.left - a[0]) / b.S, (e.clientY - r.top - a[1]) / (1.0175 * b.S)]; }
+  function keUv(e) { var r = stage.getBoundingClientRect(); if (t3()) { var q = B3.cm(S.sisi, e.clientX - r.left + L.x - stage.offsetWidth / 2, e.clientY - r.top + L.y); return q ? [.5 + q[0] * .01, UK.ATAS / 1.0175 + q[1] * SKY] : [-1, -1]; } var a = titik(0, 0); return [(e.clientX - r.left - a[0]) / b.S, (e.clientY - r.top - a[1]) / (1.0175 * b.S)]; }
 
   /* ---------- memutar kaos, menggeser desain, dan menyenggol kain ---------- */
   var g = null, lalu = null;
   stage.addEventListener('pointerdown', function (e) {
     if (e.button) return; berhenti(); var p = keUv(e), d = kini(); stage.setPointerCapture(e.pointerId);
-    if (e.target.id === 'gagang' && d) g = { jenis: 'ukuran', p: p, w: d.w, j: Math.hypot(p[0] - d.cx, p[1] - d.cy) || .01 };
+    var tk = e.target.closest && e.target.closest('.tarik'), ks = aturan() ? null : e.target.id === 'gagang-saku' ? [saku(), sisiSaku] : kenaSaku(p);
+    if (tk) { var gr = garisUkur(tk.dataset.tarik); menuju = null; g = { jenis: 'cm', id: idUkur(tk.dataset.tarik), x: e.clientX, y: e.clientY, arah: gr.arah, v: D.m[idUkur(tk.dataset.tarik)], el: tk }; tk.classList.add('kini'); }
+    else if (ks && ks[0]) { aktif = ks[0].id; sisiSaku = ks[1]; var kk = ks[0], ar = kk.sisi !== 'dua' && kk.sisi === 'kanan' || kk.sisi === 'dua' && ks[1] === 'kanan' ? -1 : 1; g = { jenis: 'saku', k: kk, ar: ar, p: p, x0: kk.x, y0: kk.y, l0: kk.l, t0: kk.t, ukur: e.target.id === 'gagang-saku' }; if ($('tp-kantong').hidden) tab('kantong'); else tulisSaku(); }
+    else if (e.target.id === 'gagang' && d) g = { jenis: 'ukuran', p: p, w: d.w, j: Math.hypot(p[0] - d.cx, p[1] - d.cy) || .01 };
     else if (d && aturan() && menghadap() && Math.abs(p[0] - d.cx) < d.w / 2 + .02 && Math.abs(p[1] - d.cy) < d.w / d.ar / 2 + .02) g = { jenis: 'geser', dx: d.cx - p[0], dy: d.cy - p[1] };
-    else g = { jenis: 'putar', x: e.clientX, a: b.putar, v: 0, t: e.timeStamp, lx: e.clientX };
+    else g = { jenis: 'putar', x: e.clientX, a: !t3() ? b.putar : B3.tuju, v: 0, t: e.timeStamp, lx: e.clientX };
     stage.classList.add('pegang'); if (g.jenis !== 'putar') e.preventDefault();
   });
   stage.addEventListener('pointermove', function (e) {
-    if (!g) { if (e.pointerType === 'mouse' && lalu && !W.tenang.matches) { var q = keUv(e), dx = jepit(e.clientX - lalu, -40, 40); if (q[0] > .15 && q[0] < .85 && q[1] > 0 && q[1] < 1) b.dorong(q[1], dx * b.S * .003, dx * .006 * (q[0] - .5)); } lalu = e.clientX; return; }
+    if (!g) { if (!t3() && e.pointerType === 'mouse' && lalu && !W.tenang.matches) { var q = keUv(e), dx = jepit(e.clientX - lalu, -40, 40); if (q[0] > .15 && q[0] < .85 && q[1] > 0 && q[1] < 1) b.dorong(q[1], dx * b.S * .003, dx * .006 * (q[0] - .5)); } lalu = e.clientX; return; }
     var p = keUv(e), d = kini();
+    if (g.jenis === 'cm') { var n2 = g.arah[0] * g.arah[0] + g.arah[1] * g.arah[1]; setel(g.id, g.v + ((e.clientX - g.x) * g.arah[0] + (e.clientY - g.y) * g.arah[1]) / n2, true); angkaUkuran(); return; }
+    if (g.jenis === 'saku') {                 /* digeser atau ditarik pojoknya, dalam cm */
+      var gx = (p[0] - g.p[0]) * 100, gy = (p[1] - g.p[1]) / SKY, k = g.k;
+      if (g.ukur) { var l = g.l0 + gx, hx = g.t0 + (!t3() ? (p[1] - g.p[1]) * 101.75 : gy); k.l = l; k.t = hx; if (g.ar < 0) k.x = g.x0 - gx; jepitSaku(k); if (g.ar < 0 && Math.abs(k.l - l) > .2) k.x = g.x0 + g.l0 - k.l; if (!g.ar) k.x = g.x0; }
+      else { k.x = g.x0 + gx * g.ar; k.y = g.y0 + gy; jepitSaku(k); } sakuBerubah(); return;
+    }
     if (g.jenis === 'geser') { d.cx = jepit(p[0] + g.dx, .06, .94); d.cy = jepit(p[1] + g.dy, .06, .97); gambar(); }
     else if (g.jenis === 'ukuran') { d.w = jepit(g.w * Math.hypot(p[0] - d.cx, p[1] - d.cy) / g.j, .06, .56); gambar(); angka(); }
-    else { b.lepas = false; b.putar = g.a + (e.clientX - g.x) / b.S * 3.4; var ms = Math.max(1, e.timeStamp - g.t); g.v = g.v * .6 + (e.clientX - g.lx) / ms * .4; g.lx = e.clientX; g.t = e.timeStamp; }
+    else { if (!t3()) { b.lepas = false; b.putar = g.a + (e.clientX - g.x) / b.S * 3.4; } else B3.tuju = g.a + (e.clientX - g.x) / stage.offsetWidth * 3.6; var ms = Math.max(1, e.timeStamp - g.t); g.v = g.v * .6 + (e.clientX - g.lx) / ms * .4; g.lx = e.clientX; g.t = e.timeStamp; }
   });
   function lepas() {
     if (!g) return; stage.classList.remove('pegang');
-    if (g.jenis === 'putar') { b.lepas = true; var n = Math.round((b.putar + jepit(g.v * 1.1, -3.4, 3.4)) / PI); b.putar = n * PI; sisi(Math.abs(n) % 2 ? 'belakang' : 'depan', true); }
-    g = null;
+    var j = g; g = null;
+    if (j.jenis === 'putar') { b.lepas = true; var n = Math.round(((!t3() ? b.putar : B3.tuju) + jepit(j.v * 1.1, -3.4, 3.4)) / PI); if (!t3()) b.putar = n * PI; else B3.tuju = n * PI; sisi(Math.abs(n) % 2 ? 'belakang' : 'depan', true); }
+    else if (j.jenis === 'cm') { j.el.classList.remove('kini'); tulisUkuran(); }
+    else if (j.jenis === 'saku') { gambar('depan'); tulisSaku(); }
   }
   stage.addEventListener('pointerup', lepas); stage.addEventListener('pointercancel', lepas); stage.addEventListener('pointerleave', function () { lalu = null; });
   stage.addEventListener('keydown', function (e) {
@@ -1770,17 +2054,22 @@ details p { padding: 0 44px 22px 0; max-width: 40em; }
   ['dragover', 'drop'].forEach(function (n) { stage.addEventListener(n, function (e) { e.preventDefault(); if (n === 'drop') { tab('desain'); berkas(e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]); } }); });
 
   function sisi(s, sudah) {
-    if (!sudah && s !== S.sisi) b.putar += PI * (s === 'belakang' ? 1 : -1);
+    if (!sudah && s !== S.sisi) { if (!t3()) b.putar += PI * (s === 'belakang' ? 1 : -1); else B3.tuju += PI * (s === 'belakang' ? 1 : -1); } if (t3()) b.putar = s === 'belakang' ? PI : 0;
     S.sisi = s; $('v-front').setAttribute('aria-pressed', s === 'depan'); $('v-back').setAttribute('aria-pressed', s === 'belakang'); tulisDesain();
   }
   $('v-front').addEventListener('click', function () { berhenti(); sisi('depan'); }); $('v-back').addEventListener('click', function () { berhenti(); sisi('belakang'); });
 
   /* ---------- tab ---------- */
-  var TAB = ['warna', 'nama', 'desain', 'bahan'];
-  function tab(t) { TAB.forEach(function (n) { var a = n === t; $('tab-' + n).setAttribute('aria-selected', a); $('tab-' + n).tabIndex = a ? 0 : -1; $('tp-' + n).hidden = !a; }); }
-  TAB.forEach(function (n, i) {
+  var TAB = ['warna', 'ukuran', 'model', 'kantong', 'nama', 'desain', 'bahan'];
+  function tab(t) {
+    TAB.forEach(function (n) { var a = n === t; $('tab-' + n).setAttribute('aria-selected', a); $('tab-' + n).tabIndex = a ? 0 : -1; $('tp-' + n).hidden = !a; });
+    var r = $('tab-' + t), w = r.parentNode; if (w.scrollWidth > w.clientWidth) w.scrollLeft = r.offsetLeft - w.offsetLeft - w.clientWidth / 2 + r.offsetWidth / 2;
+    if (t === 'kantong') { if (D.kantong.length && S.sisi !== 'depan') sisi('depan'); tulisSaku(); } else if (t === 'ukuran') { berhenti(); tulisUkuran(); } longgar();
+  }
+  function aplikasi() { return document.documentElement.dataset.laman === 'desain-baju'; }
+  TAB.forEach(function (n) {
     $('tab-' + n).addEventListener('click', function () { tab(n); });
-    $('tab-' + n).addEventListener('keydown', function (e) { var j = e.key === 'ArrowRight' ? i + 1 : e.key === 'ArrowLeft' ? i + 3 : -1; if (j < 0) return; e.preventDefault(); tab(TAB[j % 4]); $('tab-' + TAB[j % 4]).focus(); });
+    $('tab-' + n).addEventListener('keydown', function (e) { var q = TAB.filter(function (x) { return $('tab-' + x).getClientRects().length; }), i = q.indexOf(n), j = e.key === 'ArrowRight' ? i + 1 : e.key === 'ArrowLeft' ? i + q.length - 1 : -1; if (j < 0) return; e.preventDefault(); j = q[j % q.length]; tab(j); $('tab-' + j).focus(); });
   });
 
   /* ---------- warna: digeser di bidang gradasi, dipilih dari warna kain, atau ditulis kodenya ---------- */
@@ -1799,17 +2088,22 @@ details p { padding: 0 44px 22px 0; max-width: 40em; }
     var c = mata(hex), j = 1e9, w = W.WARNA[0]; W.WARNA.forEach(function (x) { var d = mata(x[1]), z = Math.pow(c[0] - d[0], 2) + 2.2 * (Math.pow(c[1] - d[1], 2) + Math.pow(c[2] - d[2], 2)); if (z < j) { j = z; w = x; } });
     return w[1].toUpperCase() === hex ? [w[0], w[2]] : j < .007 ? ['Mirip ' + w[0], 'Close to ' + w[2]] : ['Warna sendiri', 'Your own color'];
   }
+  /* halaman depan: merah, atau abu terang kalau bajunya merah. Halaman desain: ruang putih atau hitam, ikut tombol Terang / Gelap */
+  function aturLatar() {
+    var c = W.hexRgb(S.hex), ruang = aplikasi(), latar = ruang ? W.lampu() : kontras(S.hex, '#D9322A') < 1.75 && c[0] > .35 && c[0] > c[2] * 1.2, dasar = latar ? '#E6E6E3' : W.lampu() ? '#D9322A' : '#8F1F19';
+    sek.classList.toggle('latar-terang', latar); sek.style.setProperty('--kata', kontras(S.hex, dasar) > 2.1 ? S.hex : latar ? '#1E1E1E' : '#F4EFE4');
+    document.querySelector('meta[name=theme-color]').content = ruang ? latar ? '#dededc' : '#141416' : '#d9322a'; if (B3) B3.ruang(!ruang ? '' : latar ? 'putih' : 'hitam'); lampu(); lukisRuang();
+  }
   function warna(hex, langsung, dariBidang) {
     hex = hex.toUpperCase(); if (hex === S.hex && b.warna) return;
     var c = W.hexRgb(hex); b.lama = b.warna || c; b.warna = c; b.celup = langsung || W.tenang.matches ? 1 : 0; celupJalan = b.celup < 1;
     if (celupJalan) b.dorong(.8, b.S * .10, .5);
     S.hex = hex; S.nama = namai(hex);
-    var latar = kontras(hex, '#D9322A') < 1.75 && c[0] > .35 && c[0] > c[2] * 1.2, dasar = latar ? '#E6E6E3' : W.lampu() ? '#D9322A' : '#8F1F19';
-    sek.classList.toggle('latar-terang', latar); sek.style.setProperty('--kata', kontras(hex, dasar) > 2.1 ? hex : latar ? '#1E1E1E' : '#F4EFE4');
+    aturLatar();
     W.semua('button', $('palette')).forEach(function (x) { x.setAttribute('aria-pressed', x.dataset.hex === hex); });
-    ['depan', 'belakang'].forEach(function (s) { if (S.desain[s] && (S.desain[s].papan || S.desain[s].contoh)) gambar(s); }); ketTinta();
+    ['depan', 'belakang'].forEach(function (s) { if (S.desain[s] && (S.desain[s].papan || S.desain[s].contoh) || s === 'depan' && kaos.kantong.length) gambar(s); }); ketTinta(); if (t3() && B3) B3.gantiBahan(untuk3D());
     if (!dariBidang) { var o = keHsv(c); H = { h: o.h === null ? H.h : o.h, s: o.s, v: o.v }; }
-    $('c-hex-in').value = ''; lampu(); tulisWarna(); tulisBidang();
+    $('c-hex-in').value = ''; tulisWarna(); tulisBidang();
   }
   function tulisBidang() {
     bidang.style.setProperty('--rona', 'hsl(' + H.h.toFixed(1) + ' 100% 50%)'); titikWarna.style.left = H.s * 100 + '%'; titikWarna.style.top = (1 - H.v) * 100 + '%'; titikWarna.style.background = S.hex;
@@ -1826,7 +2120,7 @@ details p { padding: 0 44px 22px 0; max-width: 40em; }
   });
   /* menggeser rona dari hitam, putih, atau abu: langsung diberi warna supaya terlihat berubah */
   rona.addEventListener('input', function () { H.h = +rona.value % 360; if (H.s < .12) H.s = .75; if (H.v < .15) H.v = .8; pakaiBidang(); });
-  function tulisWarna() { $('hero-cname').textContent = W.t(S.nama[0], S.nama[1]); $('hero-chex').textContent = S.hex; $('dock-sum').textContent = 'Cotton combed ' + W.BAHAN[S.kain].id + ', ' + W.t(S.nama[0].replace('Mirip', 'mirip').replace('Warna', 'warna'), S.nama[1].replace('Close', 'close').replace('Your', 'your')); }
+  function tulisWarna() { $('hero-cname').textContent = W.t(S.nama[0], S.nama[1]); $('hero-chex').textContent = S.hex; $('dock-sum').textContent = (!aplikasi() && D === kaos ? 'Cotton combed ' + W.BAHAN[S.kain].id : D === kaos ? W.t('Kaos ', '') + W.t(W.POTONG[kaos.potong].nama.toLowerCase(), W.POTONG[kaos.potong].en + ' tee') + ' ' + cm1(b05(kaos.m.lebar)) + ' × ' + cm1(b05(kaos.m.panjang)) + ' cm, cotton combed ' + W.BAHAN[S.kain].id : W.t(D.baju === 'kemeja' ? 'Kemeja' : 'Work shirt', D.baju === 'kemeja' ? 'Shirt' : 'Work shirt') + ' ' + cm1(D.m.dada) + ' × ' + cm1(D.m.panjang) + ' cm, ' + en(M3.KAIN[D.kain].nama).toLowerCase()) + ', ' + W.t(S.nama[0].replace('Mirip', 'mirip').replace('Warna', 'warna'), S.nama[1].replace('Close', 'close').replace('Your', 'your')); }
   var KAIN = CEPAT.map(function (n) { return W.WARNA.filter(function (w) { return w[0] === n; })[0]; }).filter(Boolean);
   KAIN.forEach(function (w) { $('palette').append(el('button', { type: 'button', 'data-hex': w[1].toUpperCase(), style: '--c:' + w[1], 'aria-pressed': 'false', klik: function () { berhenti(); kabar('c-status'); warna(w[1]); } })); });
   function pakaiHex() {
@@ -1837,9 +2131,17 @@ details p { padding: 0 44px 22px 0; max-width: 40em; }
   $('c-hex-go').addEventListener('click', pakaiHex); $('c-hex-in').addEventListener('keydown', function (e) { if (e.key === 'Enter') pakaiHex(); });
 
   /* ---------- bahan: berat kain mengubah cara jatuhnya ---------- */
-  function bahan(i) { S.kain = i; b.kaku = [.7, 1, 1.45, 2.1][i]; b.dorong(.7, b.S * [.9, .7, .5, .34][i], [3.4, 2.4, 1.6, 1][i]); W.semua('button', $('fabs')).forEach(function (x, j) { x.setAttribute('aria-pressed', i === j); }); tulisBahan(); tulisWarna(); }
-  function tulisBahan() { var f = W.BAHAN[S.kain]; $('fab-desc').textContent = W.t(f.d, f.en); }
-  W.BAHAN.forEach(function (f, i) { $('fabs').append(el('button', { type: 'button', klik: function () { berhenti(); bahan(i); } }, [el('b', { teks: f.id }), el('span', { teks: f.gsm })])); });
+  function bahan(i) { S.kain = i; b.kaku = [.7, 1, 1.45, 2.1][i]; b.dorong(.7, b.S * [.9, .7, .5, .34][i], [3.4, 2.4, 1.6, 1][i]); if (S.orang && D === kaos) B3.ubahUkuran(untuk3D(), true); tulisBahan(); tulisWarna(); }
+  function tulisBahan() {
+    W.semua('button', $('fabs')).forEach(function (x, j) { x.setAttribute('aria-pressed', String(D === kaos ? S.kain === j : x.dataset.kain === D.kain)); }); var f = W.BAHAN[S.kain], m = $('motif'); if (m) m.remove();
+    $('fab-desc').textContent = D === kaos ? W.t(f.d, f.en) : W.t(M3.KAIN[D.kain].isi + ', sekitar ' + M3.KAIN[D.kain].gsm + ' gsm.', en(M3.KAIN[D.kain].nama) + ', around ' + M3.KAIN[D.kain].gsm + ' gsm.');
+    if (D !== kaos) { m = baris(W.t('Motif', 'Pattern'), pilihan('motif', M3.MOTIF, D.motif)); m.id = 'motif'; $('fab-desc').after(m); }
+  }
+  function daftarBahan() {
+    var w = $('fabs'); w.textContent = ''; w.classList.toggle('kain3', D !== kaos);
+    if (D === kaos) W.BAHAN.forEach(function (f, i) { w.append(el('button', { type: 'button', klik: function () { berhenti(); bahan(i); } }, [el('b', { teks: f.id }), el('span', { teks: f.gsm })])); });
+    else Object.keys(M3.KAIN).forEach(function (k) { w.append(el('button', { type: 'button', 'data-kain': k, klik: function () { berhenti(); D.kain = k; B3.gantiBahan(untuk3D()); B3.ubahUkuran(untuk3D(), true); tulisBahan(); tulisWarna(); } }, [el('b', { teks: en(M3.KAIN[k].nama) }), el('span', { teks: M3.KAIN[k].gsm + ' gsm' })])); });
+  }
 
   /* ---------- nama dan desain ---------- */
   W.saat('desain', function (dari) {
@@ -1877,12 +2179,12 @@ details p { padding: 0 44px 22px 0; max-width: 40em; }
 
   /* ---------- unduh mockup: template tetap Wepeka, putih 16:9, depan kiri, belakang kanan ---------- */
   function warnai(img, s) {
-    var w = img.naturalWidth, h = img.naturalHeight, z = null;
-    if (S.desain[s]) { var u = el('canvas'); u.width = w; u.height = h; var y = u.getContext('2d', { willReadFrequently: true }); catSablon(s, performance.now() + 1e4); y.imageSmoothingQuality = 'high'; y.drawImage(kanvas[s], 0, 0, w, h); z = y.getImageData(0, 0, w, h).data; }
+    var w = img.naturalWidth || img.width, h = img.naturalHeight || img.height, z = null, Lb = img.L || 1, R = b.peta || 1, q = w / Lb;
+    if (isiSisi(s)) { var u = el('canvas'); u.width = w; u.height = h; var y = u.getContext('2d', { willReadFrequently: true }); kanvas[s].width = kanvas[s].height = 2048; catSablon(s, performance.now() + 1e4); y.imageSmoothingQuality = 'high'; y.drawImage(kanvas[s], (Lb - R) / 2 * q, 0, R * q, R * 1.0175 * q); z = y.getImageData(0, 0, w, h).data; kotor[s] = true; }
     return W.warnaiKaos(img, S.hex, z);
   }
   W.warnaiKaos = function (img, hex, z) {
-    var w = img.naturalWidth, h = img.naturalHeight, c = el('canvas'), x; c.width = w; c.height = h; x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(img, 0, 0);
+    var w = img.naturalWidth || img.width, h = img.naturalHeight || img.height, c = el('canvas'), x; c.width = w; c.height = h; x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(img, 0, 0);
     var p = x.getImageData(0, 0, w, h), q = p.data, i, k, d = W.hexRgb(hex), g = 1 - (d[0] * .299 + d[1] * .587 + d[2] * .114);
     for (i = 0; i < q.length; i += 4) {
       if (!q[i + 3]) continue; var t = (q[i] + q[i + 1] + q[i + 2]) / 765 / .955, n = Math.pow(Math.max(t, .01), 1.75 + 1.1 * g) * .965, a = z ? z[i + 3] / 255 : 0, m = a ? jepit(Math.pow(t, 1.5), .45, 1.06) * .985 : 0, l = g * g * Math.max(0, t - .8) * .2;
@@ -1894,30 +2196,242 @@ details p { padding: 0 44px 22px 0; max-width: 40em; }
     berhenti(); kabar('mock-status', W.t('Sebentar, gambarnya lagi disiapkan…', 'Preparing the image…'));
     Promise.all(['img/polos-depan.webp', 'img/polos-belakang.webp', 'img/logo/wepeka-dot.png'].map(W.GL.gambar)).then(function (r) {
       var c = el('canvas'), x, w = 960, h = w * 1.0175, y0 = 176; c.width = 2400; c.height = 1350; x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, 2400, 1350);
-      [['depan', 0], ['belakang', 1]].forEach(function (s) { var X = 182 + s[1] * w * 1.12, m = w * (1 + 2 * W.LUAR); x.globalAlpha = .2; x.drawImage(W.kaburSiluet(r[s[1]]), X - w * W.LUAR + 26, y0 - h * W.LUAR + 30, m, m * 1.0175); x.globalAlpha = 1; x.drawImage(warnai(r[s[1]], s[0]), X, y0, w, h); });
+      if (t3()) ['depan', 'belakang'].forEach(function (s, i) { kotor[s] = tempel3D(s, performance.now() + 1e4); var f = B3.foto(s, 1120, 1150, 13), X = 60 + i * 1130, M = W.LUAR, Y = 176 + Math.max(0, (1060 - f.tinggi) / 2); x.globalAlpha = .2; x.drawImage(W.kaburSiluet(f), X - 1120 * M + 26, Y - 1150 * M + 30, 1120 * (1 + 2 * M), 1150 * (1 + 2 * M)); x.globalAlpha = 1; x.drawImage(f, X, Y); });
+      else if (!W.kaosAsli(kaos.m)) [['depan', 0], ['belakang', 1]].forEach(function (s) {
+        var k = W.potongKaos(r[s[1]], s[0], kaos.m, 1200), P = Math.min(w, 1130 / k.H, 1110 / Math.max(1, k.L)), lw2 = k.L * P, lh = k.H * P, X = (s[1] ? 1735 : 665) - lw2 / 2, m = 1 + 2 * W.LUAR; x.globalAlpha = .2; x.drawImage(W.kaburSiluet(k), X - lw2 * W.LUAR + 26, y0 - lh * W.LUAR + 30, lw2 * m, lh * m); x.globalAlpha = 1; x.drawImage(warnai(k, s[0]), X, y0, lw2, lh); });
+      else [['depan', 0], ['belakang', 1]].forEach(function (s) { var X = 182 + s[1] * w * 1.12, m = w * (1 + 2 * W.LUAR); x.globalAlpha = .2; x.drawImage(W.kaburSiluet(r[s[1]]), X - w * W.LUAR + 26, y0 - h * W.LUAR + 30, m, m * 1.0175); x.globalAlpha = 1; x.drawImage(warnai(r[s[1]], s[0]), X, y0, w, h); });
       var lw = 190; x.drawImage(r[2], 2400 - lw - 72, 60, lw, lw * r[2].naturalHeight / r[2].naturalWidth);
-      return W.simpanGambar(c, 'mockup-wepeka-apparel.jpg', W.t('Mockup kaos depan dan belakang', 'Shirt mockup, front and back'));
+      return W.simpanGambar(c, 'mockup-wepeka-apparel.jpg', W.t('Mockup depan dan belakang', 'Mockup, front and back'));
     }).then(function (r) { kabar('mock-status', r === 'ok' ? W.t('Mockup tersimpan. Ini baru gambaran ya, pesannya tetap lewat form.', 'Mockup saved. It’s only a preview; the order goes in the form.') : r === 'batal' ? W.t('Download dibatalkan.', 'Download cancelled.') : r === 'tunggu' ? W.t('Masih ada download yang jalan. Tunggu sebentar ya.', 'A download is still open. Wait a moment.') : ''); },
       function () { kabar('mock-status', W.t('Gambarnya gagal dibuat. Coba sekali lagi.', 'The image couldn’t be created. Try again.')); });
   });
 
+  /* ================= jenis baju, ukuran, model, dan kantong =================
+     Kaos: fotonya dipotong ulang (W.potongKaos). Kemeja dan work shirt: studio/baju3d.js, dimuat saat dipilih. */
+  var EN = { dada: 'Chest width', panjang: 'Body length', bahu: 'Shoulder width', bawah: 'Hem width', lenganPendek: 'Sleeve length', lenganPanjang: 'Sleeve length', bukaan: 'Sleeve opening', manset: 'Cuff width',
+    lengan: 'Sleeves', kerah: 'Collar', plaket: 'Front placket', yoke: 'Yoke', lipit: 'Back pleat', kelim: 'Hem', kantong: 'Pockets', Pendek: 'Short', Panjang: 'Long', Klasik: 'Classic', Lebar: 'Wide', Berkancing: 'Button-down', Shanghai: 'Mandarin', 'Plaket luar': 'Standard', 'Lipat dalam': 'French', 'Kancing sembunyi': 'Hidden buttons', Siku: 'Square', Bulat: 'Round', Serong: 'Angled', Lancip: 'Pointed', Lurus: 'Straight', Western: 'Western', 'Tanpa yoke': 'None', 'Lipit tengah': 'Center', 'Dua lipit': 'Two pleats', Polos: 'Plain', Lengkung: 'Curved', 'Tanpa tutup': 'No flap', 'Tutup lurus': 'Straight flap', 'Tutup lancip': 'Pointed flap', Garis: 'Stripes', Kotak: 'Checks', Kanvas: 'Canvas', Flanel: 'Flannel',
+    Kerah: 'Collar', Yoke: 'Yoke', Plaket: 'Placket', Kantong: 'Pockets', Lengan: 'Sleeves', Manset: 'Cuffs' };
+  var NAMA_KOLOM = { dada: 'Lebar badan', lenganPendek: 'Panjang lengan', lenganPanjang: 'Panjang lengan', manset: 'Lebar manset' };
+  var BENTUK = [['siku', 'Siku'], ['serong', 'Serong'], ['bulat', 'Bulat'], ['lancip', 'Lancip']], TUTUP = [['tanpa', 'Tanpa tutup'], ['lurus', 'Tutup lurus'], ['lancip', 'Tutup lancip']], LETAK_SAKU = [['kiri', 'Kiri', 'Left'], ['kanan', 'Kanan', 'Right'], ['dua', 'Dua-duanya', 'Both']];
+  var UK = W.KAOS, SKY = UK.CMV / 1.0175, kaos = { baju: 'kaos', potong: 0, u: 'L', m: {}, kantong: [], beda: false, warna2: '#1E1E1E' }, rak = {}, D = kaos, M3 = null, B3 = null, aktif = null, jahitUlang = false, temp = {}, nomor = 0;
+  function salin(o) { var q = {}; for (var k in o) q[k] = o[k]; return q; }
+  function en(t) { return W.en && EN[t] || t; }
+  function b05(n) { return Math.round(n * 2) / 2; }
+  function cm1(n) { return String(Math.round(n * 10) / 10).replace('.', W.en ? '.' : ','); }
+  kaos.m = salin(W.POTONG[0].t.L);
+
+  /* ---------- satu cara bicara untuk semua baju ---------- */
+  function chart() { return D === kaos ? W.POTONG[kaos.potong].t : D.tabel; }
+  function kolom() {
+    if (D === kaos) return W.KOLOM_KAOS.map(function (k) { return { id: k.id, nama: W.t(k.nama, k.en), min: k.min, maks: k.maks }; });
+    var pj = D.opsi.lengan === 'panjang', id = ['dada', 'panjang', pj ? 'lenganPanjang' : 'lenganPendek', 'bahu', pj ? 'manset' : 'bukaan', 'bawah'];
+    return id.map(function (i) { var k = M3.MODUL.KOLOM.filter(function (q) { return q.id === i; })[0]; return { id: i, nama: W.en ? EN[i] : NAMA_KOLOM[i] || k.nama, min: k.min, maks: k.maks }; });
+  }
+  function sesuaiChart(u) { var c = chart()[u], k; if (!c) return false; for (k in c) if (Math.abs(c[k] - D.m[k]) > .01) return false; return true; }
+  function untuk3D(q, o) {
+    q = q || D; if (o === undefined) o = S.orang;
+    if (q === kaos) return { tipe: 'kaos', orang: o, opsi: salin(M3.OPSI_KAOS), m: M3.ukuranKaos(kaos.m), kain: 'jersey', kaku: [.45, .65, .95, 1.4][S.kain], motif: 'polos', warna: S.hex, warna2: kaos.warna2, bagian: kaos.beda ? ['kantong'] : [], kancing: '', kantong: pecah(kaos.kantong) };
+    return { tipe: q.baju, orang: o, opsi: salin(q.opsi), m: salin(q.m), kain: q.kain, motif: q.motif, warna: S.hex, warna2: q.warna2, bagian: q.bagian.slice(), kancing: q.kancing, kantong: pecah(q.kantong) };
+  }
+  function pecah(d) { var h = []; d.forEach(function (k) { (k.sisi === 'dua' ? ['kiri', 'kanan'] : [k.sisi]).forEach(function (s) { var q = salin(k); q.sisi = s; h.push(q); }); }); return h; }
+
+  function setel(id, v, diam) {
+    var k = kolom().filter(function (q) { return q.id === id; })[0], lama = salin(D.m); if (!k || !isFinite(v)) return; berhenti(); v = jepit(b05(v), k.min, k.maks); var d = v - lama[id]; if (!d) return; D.m[id] = v;
+    if (D !== kaos && id === 'dada') { var q = batas('bawah'); D.m.bawah = jepit(lama.bawah + d, q.min, q.maks); q = batas('bahu'); D.m.bahu = jepit(b05(lama.bahu + d * .5), q.min, q.maks); }   /* badan melebar: bahu dan bawah ikut */
+    geserSaku(lama); ukuranBerubah(); if (!diam) tulisUkuran();
+  }
+  function batas(id) { return M3.MODUL.KOLOM.filter(function (q) { return q.id === id; })[0]; }
+  function ukuranBerubah() { if (D === kaos) jahitUlang = true; if (t3() && B3) B3.ubahUkuran(untuk3D()); tulisWarna(); }
+  function pilihUkuran(u) { var l = salin(D.m); berhenti(); D.u = u; if (D === kaos) halusKe(W.POTONG[kaos.potong].t[u]); else { D.m = salin(D.tabel[u]); geserSaku(l); ukuranBerubah(); } tulisUkuran(); }
+  /* pindah ukuran: kaosnya kelihatan membesar atau mengecil, bukan loncat */
+  var menuju = null;
+  function halusKe(t) { if (S.orang || W.tenang.matches || !pakai3D || !K.model.polos || !K.model.polos.siap) { var l = salin(kaos.m); kaos.m = salin(t); geserSaku(l); ukuranBerubah(); return; } menuju = { a: salin(kaos.m), b: salin(t), t: 0 }; }
+  function jalanKe(dt) { if (!menuju) return; var q = menuju, e, k; q.t = Math.min(1, q.t + dt / .42); e = q.t * q.t * (3 - 2 * q.t); var l = salin(kaos.m); for (k in q.b) kaos.m[k] = q.a[k] + (q.b[k] - q.a[k]) * e; if (q.t >= 1) { kaos.m = salin(q.b); menuju = null; } geserSaku(l); jahitUlang = true; if (!menuju) { tulisUkuran(); tulisWarna(); } }
+
+  /* ---------- kantong ---------- */
+  function jepitSaku(k) {
+    if (D !== kaos) { var q = M3.MODUL.jepitKantong(k, D.m, D.opsi); k.x = q.x; k.y = q.y; k.l = q.l; k.t = q.t; return k; }
+    var g = W.titikKaos(kaos.m, 'depan'), sisi = g.ab * 100, bawah = (g.hem - UK.ATAS) / UK.CMV, ty = function () { return k.t * .01 / UK.CMV; };
+    k.l = Math.round(jepit(k.l, 5, Math.min(26, sisi - 1.5)) * 10) / 10; k.t = Math.round(jepit(k.t, 5, 28) * 10) / 10; if (ty() > bawah - 17) k.t = Math.max(5, Math.floor((bawah - 17) * UK.CMV / .01));
+    k.y = Math.round(jepit(k.y, 12 + (k.tutup === 'tanpa' ? 0 : 1.5), bawah - 2.5 - ty()) * 10) / 10; k.x = Math.round(jepit(k.x, k.sisi === 'dua' ? .5 : -k.l / 2, sisi - k.l - 1.2) * 10) / 10; return k;
+  }
+  function geserSaku(l) {
+    D.kantong.forEach(function (k) {
+      if (D === kaos) { k.x += (kaos.m.lebar - l.lebar) / 2 * .45; k.y += (W.titikKaos(kaos.m).yA - W.titikKaos(l).yA) / UK.CMV * .5; }
+      else { var q = salin(k); q.sisi = 'kiri'; q.ukuran = 'a'; q = M3.MODUL.kantongUntuk([q], { a: l, b: D.m }, 'b', D.opsi)[0]; k.x = q.x; k.y = q.y; }
+      jepitSaku(k);
+    });
+  }
+  function sakuBerubah() { if (D === kaos) gambar('depan'); if (t3() && B3) B3.gambarKantong(pecah(D.kantong)); }
+  function saku() { return D.kantong.filter(function (k) { return k.id === aktif; })[0]; }
+  function tambahSaku() {
+    berhenti(); var n = D.kantong.length, ada = pecah(D.kantong).some(function (k) { return k.sisi === 'kiri' && k.y < 30; }), ada2 = pecah(D.kantong).some(function (k) { return k.sisi === 'kanan' && k.y < 30; });
+    var k = { id: 'k' + (++nomor), sisi: !ada ? 'kiri' : !ada2 ? 'kanan' : 'dua', x: 6, y: ada && ada2 ? 46 : 20, l: ada && ada2 ? 15 : 12, t: ada && ada2 ? 16 : 14, bentuk: n ? D.kantong[n - 1].bentuk : 'siku', tutup: 'tanpa', ukuran: 'L' };
+    jepitSaku(k); D.kantong.push(k); aktif = k.id; if (S.sisi !== 'depan') sisi('depan'); sakuBerubah(); tulisSaku(); tulisWarna();
+  }
+  /* kotak kantong di koordinat u,v (sama dengan desain): [kiri, atas, kanan, bawah] */
+  function kotakSaku(k, s) { var a = (k.sisi === 'dua' ? s || sisiSaku : k.sisi) === 'kanan' ? -k.x - k.l : k.x, t = !t3() ? .01 / 1.0175 : SKY, y = UK.ATAS / 1.0175 + k.y * SKY; return [.5 + a * .01, y - (k.tutup === 'tanpa' ? 0 : 1.5 * t), .5 + (a + k.l) * .01, y + k.t * t]; }
+  var sisiSaku = 'kiri';
+  function kenaSaku(p) { var h = null; if (S.sisi !== 'depan' || !menghadap()) return null; D.kantong.forEach(function (k) { (k.sisi === 'dua' ? ['kiri', 'kanan'] : [k.sisi]).forEach(function (s) { var q = kotakSaku(k, s); if (p[0] > q[0] - .01 && p[0] < q[2] + .01 && p[1] > q[1] - .01 && p[1] < q[3] + .01) h = [k, s]; }); }); return h; }
+
+  /* ---------- panel: isi tiap tab ditulis ulang dari data ---------- */
+  function pilihan(attr, isi, nilai) { return isi.map(function (q) { return el('button', { type: 'button', 'data-aksi': attr, 'data-nilai': q[0], 'aria-pressed': String(Array.isArray(nilai) ? nilai.indexOf(q[0]) >= 0 : q[0] === nilai), teks: W.en && q[2] || en(q[1]) }); }); }
+  function baris(nama, anak) { return el('div', { 'class': 'baris-pilih' }, [el('span', { teks: nama }), el('div', { 'class': 'gaya-huruf rapat', role: 'group', 'aria-label': nama }, anak)]); }
+  function isianCm(attr, nama, v) { return el('div', { 'class': 'cm' }, [el('span', { teks: nama }), el('span', { 'class': 'angka' }, [el('button', { type: 'button', tabindex: '-1', 'data-aksi': attr, 'data-langkah': '-1', 'aria-label': W.t('Kurangi ', 'Less ') + nama, teks: '−' }), el('input', { type: 'text', inputmode: 'decimal', autocomplete: 'off', 'data-aksi': attr, value: cm1(v), 'aria-label': nama + ' (cm)' }), el('button', { type: 'button', tabindex: '-1', 'data-aksi': attr, 'data-langkah': '1', 'aria-label': W.t('Tambah ', 'More ') + nama, teks: '+' })])]); }
+  function swatch(attr, nilai) { return el('div', { 'class': 'swatch kecil', role: 'group', 'aria-label': W.t('Warna kedua', 'Second color') }, KAIN.map(function (w) { return el('button', { type: 'button', 'data-aksi': attr, 'data-nilai': w[1].toUpperCase(), 'data-hex': w[1].toUpperCase(), style: '--c:' + w[1], 'aria-label': W.t(w[0], w[2]), title: W.t(w[0], w[2]), 'aria-pressed': String(w[1].toUpperCase() === nilai) }); })); }
+  function isi(id, anak) { var e = $(id), f = document.activeElement, lama = e.contains(f) && f.dataset.aksi ? [f.dataset.aksi, f.dataset.nilai, f.dataset.langkah, f.tagName] : null; e.textContent = ''; anak.forEach(function (a) { if (a) e.append(a); }); if (lama) W.semua('[data-aksi="' + lama[0] + '"]', e).some(function (q) { if (q.dataset.nilai === lama[1] && q.dataset.langkah === lama[2] && q.tagName === lama[3]) { q.focus({ preventScroll: true }); return true; } }); }
+  function tulisUkuran() {
+    if (D === kaos) isi('u-potong', pilihan('potong', W.POTONG.map(function (p, i) { return [String(i), p.nama, p.en]; }), String(kaos.potong))); $('u-potong').hidden = D !== kaos;
+    isi('u-ukuran', pilihan('ukuran', Object.keys(chart()).map(function (u) { return [u, u]; }), sesuaiChart(D.u) || menuju ? D.u : ''));
+    isi('u-cm', kolom().map(function (k) { return isianCm('cm:' + k.id, k.nama, D.m[k.id]); }));
+    $('u-ket').textContent = W.t('Ukuran baju jadi, dalam cm. Tarik kotak putih di bajunya, atau ubah angkanya di sini.', 'Finished garment size in cm. Pull the white squares on the garment, or change the numbers here.');
+  }
+  function angkaUkuran() { kolom().forEach(function (k) { var i = $('u-cm').querySelector('input[data-aksi="cm:' + k.id + '"]'); if (i && i !== document.activeElement) i.value = cm1(D.m[k.id]); }); }
+  function tulisSaku() {
+    var k = saku(), n = D.kantong.length, a = D.kantong.map(function (q, i) { return el('button', { type: 'button', 'data-aksi': 'saku', 'data-nilai': q.id, 'aria-pressed': String(q.id === aktif), teks: W.t('Kantong ', 'Pocket ') + (i + 1) }); });
+    if (n < 4) a.push(el('button', { type: 'button', 'class': 'tambah', 'data-aksi': 'tambah', teks: n ? W.t('Tambah lagi', 'Add another') : W.t('Tambah kantong', 'Add a pocket') }));
+    var beda = D === kaos ? kaos.beda : D.bagian.indexOf('kantong') >= 0;
+    isi('tp-kantong', [el('div', { 'class': 'gaya-huruf rapat', role: 'group', 'aria-label': W.t('Daftar kantong', 'Pockets') }, a)].concat(k ? [
+      baris(W.t('Letak', 'Side'), pilihan('sisi', LETAK_SAKU, k.sisi)), baris(W.t('Bentuk', 'Shape'), pilihan('bentuk', BENTUK, k.bentuk)), baris(W.t('Tutup', 'Flap'), pilihan('tutup', TUTUP, k.tutup)),
+      baris(W.t('Warna', 'Color'), pilihan('beda', [['0', 'Sama', 'Same'], ['1', 'Beda', 'Contrast']], beda ? '1' : '0')), beda ? swatch('warna2', D.warna2) : null,
+      el('div', { 'class': 'daftar-cm' }, [isianCm('saku-l', W.t('Lebar', 'Width'), k.l), isianCm('saku-t', W.t('Tinggi', 'Height'), k.t)]),
+      el('div', { 'class': 'gaya-huruf rapat' }, [el('button', { type: 'button', 'class': 'hapus', 'data-aksi': 'hapus', teks: W.t('Hapus kantong ini', 'Remove this pocket') })])] : [])
+      .concat([el('p', { 'class': 'ket', teks: n ? W.t('Geser kantongnya langsung di baju. Tarik pojoknya buat ubah ukuran.', 'Drag the pocket right on the garment. Pull its corner to resize.') : W.t('Belum ada kantong. Tambah satu, terus geser ke tempat yang kamu mau.', 'No pockets yet. Add one, then drag it where you want it.') })]));
+  }
+  function tulisModel() {
+    if (D === kaos) return isi('tp-model', []); var o = D.opsi;
+    isi('tp-model', M3.MODUL.PILIHAN.filter(function (p) { return !p.jika || p.jika(o); }).map(function (p) { return baris(W.en ? p.id === 'manset' ? EN.Manset : EN[p.id] : p.nama, pilihan('opsi:' + p.id, p.isi, o[p.id])); }).concat([
+      baris(W.t('Beda warna', 'Contrast'), pilihan('bagian', M3.MODUL.BAGIAN_WARNA.filter(function (q) { return (q[0] !== 'manset' || o.lengan === 'panjang') && (q[0] !== 'yoke' || o.yoke !== 'tanpa'); }), D.bagian)), D.bagian.length || D.motif !== 'polos' ? swatch('warna2', D.warna2) : null,
+      baris(W.t('Kancing', 'Buttons'), pilihan('kancing', [['', 'Senada', 'Matching'], ['#f4f1ea', 'Putih', 'White'], ['#1a1b1f', 'Hitam', 'Black'], ['#6b4a32', 'Coklat', 'Brown']], D.kancing))]));
+  }
+  function angkaDari(t) { var n = parseFloat(String(t).replace(',', '.')); return isFinite(n) ? n : NaN; }
+  function aksi(a, v, e) {
+    berhenti(); var k = saku(), i, l;
+    if (a === 'potong') { kaos.potong = +v; if (!chart()[kaos.u]) kaos.u = 'L'; pilihUkuran(kaos.u); }
+    else if (a === 'ukuran') pilihUkuran(v);
+    else if (a === 'saku') { aktif = v; if (S.sisi !== 'depan') sisi('depan'); tulisSaku(); }
+    else if (a === 'tambah') tambahSaku();
+    else if (a === 'hapus') { D.kantong = D.kantong.filter(function (q) { return q !== k; }); aktif = D.kantong.length ? D.kantong[0].id : null; sakuBerubah(); tulisSaku(); tulisWarna(); }
+    else if (a === 'sisi' || a === 'bentuk' || a === 'tutup') { k[a] = v; if (a === 'sisi' && v !== 'dua') sisiSaku = v; jepitSaku(k); sakuBerubah(); tulisSaku(); }
+    else if (a === 'beda') { if (D === kaos) { kaos.beda = v === '1'; gambar('depan'); if (t3()) B3.gantiBahan(untuk3D()); } else { i = D.bagian.indexOf('kantong'); if (v === '1' && i < 0) D.bagian.push('kantong'); if (v === '0' && i >= 0) D.bagian.splice(i, 1); B3.gantiBahan(untuk3D()); tulisModel(); } tulisSaku(); }
+    else if (a === 'warna2') { D.warna2 = v; if (D === kaos) { gambar('depan'); if (t3()) B3.gantiBahan(untuk3D()); } else { B3.gantiBahan(untuk3D()); tulisModel(); } tulisSaku(); }
+    else if (a.indexOf('opsi:') === 0) { l = a.slice(5); i = D.opsi.lengan; D.opsi[l] = v; D.kantong.forEach(jepitSaku); if (l === 'lengan' && i !== v) B3.pakai(untuk3D()); else { B3.ubahUkuran(untuk3D(), true); } tulisModel(); tulisUkuran(); tulisWarna(); }
+    else if (a === 'bagian') { i = D.bagian.indexOf(v); if (i < 0) D.bagian.push(v); else D.bagian.splice(i, 1); B3.gantiBahan(untuk3D()); tulisModel(); tulisSaku(); }
+    else if (a === 'kancing') { D.kancing = v; B3.gantiBahan(untuk3D()); tulisModel(); }
+    else if (a === 'motif') { D.motif = v; B3.gantiBahan(untuk3D()); tulisBahan(); tulisModel(); }
+  }
+  function angkaAksi(a, n, e) {
+    if (a.indexOf('cm:') === 0) { if (isFinite(n)) setel(a.slice(3), n, true); angkaUkuran(); e.value = cm1(D.m[a.slice(3)]); isi('u-ukuran', pilihan('ukuran', Object.keys(chart()).map(function (u) { return [u, u]; }), sesuaiChart(D.u) ? D.u : '')); return; }
+    var k = saku(), q = a === 'saku-l' ? 'l' : 't'; if (!k) return; if (isFinite(n)) { k[q] = n; jepitSaku(k); sakuBerubah(); } e.value = cm1(k[q]);
+  }
+  ['tp-ukuran', 'tp-model', 'tp-kantong', 'tp-bahan'].forEach(function (id) {
+    $(id).addEventListener('click', function (e) { var t = e.target.closest('button[data-aksi]'), i; if (!t) return; if (t.dataset.langkah) { i = t.parentNode.querySelector('input'); angkaAksi(t.dataset.aksi, angkaDari(i.value) + +t.dataset.langkah, i); } else aksi(t.dataset.aksi, t.dataset.nilai, t); });
+    $(id).addEventListener('change', function (e) { if (e.target.matches('input[data-aksi]')) angkaAksi(e.target.dataset.aksi, angkaDari(e.target.value), e.target); });
+    $(id).addEventListener('focusin', function (e) { if (e.target.matches('input[data-aksi]')) e.target.select(); });
+    $(id).addEventListener('keydown', function (e) { var i = e.target; if (!i.matches('input[data-aksi]')) return; if (e.key === 'Enter') i.blur(); if (e.key === 'ArrowUp' || e.key === 'ArrowDown') { e.preventDefault(); angkaAksi(i.dataset.aksi, angkaDari(i.value) + (e.key === 'ArrowUp' ? 1 : -1), i); } });
+  });
+
+  /* ---------- garis ukur dan kotak tarik di atas baju ---------- */
+  var GARIS = [['lebar', 'ew'], ['panjang', 'ns'], ['lengan', 'serong']], garisEl = $('garis'), tarikEl = GARIS.map(function (q) {
+    var n = 'http://www.w3.org/2000/svg', a = document.createElementNS(n, 'path'), c = document.createElementNS(n, 'path'), p = document.createElementNS(n, 'g'); p.append(a, c); garisEl.append(p); var h = el('i', { 'class': 'tarik ' + q[1], 'data-tarik': q[0], 'aria-hidden': 'true' }, [el('b')]); h.hidden = true; stage.append(h); return { g: p, a: a, c: c, h: h, b: h.firstChild }; });
+  function idUkur(k) { return D === kaos ? k : k === 'lebar' ? 'dada' : k === 'lengan' ? D.opsi.lengan === 'panjang' ? 'lenganPanjang' : 'lenganPendek' : k; }
+  function garisUkur(k) {
+    var ox = L.x - stage.offsetWidth / 2, oy = L.y;
+    if (t3()) { var q = B3.garis(k === 'lebar' ? 'dada' : k); if (!q) return null; q.titik = q.titik.map(function (t) { return [t[0] - ox, t[1] - oy]; }); q.pegang = [q.pegang[0] - ox, q.pegang[1] - oy]; return q; }
+    var g = W.titikKaos(kaos.m, S.sisi), m = kaos.m, di = function (x, y) { return [b.X[3] + x * b.S - ox, (K.PANJANG_KAIT + y) * b.S]; }, y;
+    if (k === 'lebar') { y = Math.min(g.yA + .035, g.hem - .05); return { titik: [di(-g.ab, y), di(g.ab, y)], pegang: di(g.ab, y), arah: [g.ab / m.lebar * b.S, 0] }; }
+    if (k === 'panjang') return { titik: [di(-.15, UK.ATAS + .004), di(-.15, g.hem)], pegang: di(-.15, g.hem), arah: [0, UK.CMV * b.S] };
+    var p = g.luar, l = Math.min(m.lengan * .0128, Math.hypot(p[0] - g.bahu[0], p[1] - g.bahu[1])); return { titik: [di(p[0] - g.d[0] * l, p[1] - g.d[1] * l), di(p[0], p[1])], pegang: di(p[0], p[1]), arah: [g.d[0] * .0128 * b.S, g.d[1] * .0128 * b.S] };
+  }
+  var garisAda = false;
+  function lukisGaris() {
+    var ada = !$('tp-ukuran').hidden && menghadap() && (!t3() ? pakai3D && K.model.polos && K.model.polos.siap : B3 && B3.K.H); if (!ada && !garisAda) return; garisAda = ada; garisEl.style.display = ada ? '' : 'none';
+    GARIS.forEach(function (q, i) {
+      var t = tarikEl[i], r = ada && garisUkur(q[0]); t.h.hidden = !r; t.g.style.display = r ? '' : 'none'; if (!r) return;
+      var j = 'M' + r.titik.map(function (p) { return p[0].toFixed(1) + ' ' + p[1].toFixed(1); }).join('L'); if (t.j !== j) { t.j = j; t.a.setAttribute('d', j); t.c.setAttribute('d', j); t.h.style.transform = 'translate(' + r.pegang[0].toFixed(1) + 'px,' + r.pegang[1].toFixed(1) + 'px)'; }
+      var x = cm1(b05(D.m[idUkur(q[0])])) + ' cm'; if (t.x !== x) t.b.textContent = t.x = x;
+    });
+  }
+  function lukisBingkaiSaku() {
+    var f = $('bingkai-saku'), k = saku(), ada = !!k && !$('tp-kantong').hidden && S.sisi === 'depan' && menghadap() && (!t3() || !!(B3 && B3.K.H)); if (f.hidden === ada) f.hidden = !ada; if (!ada) return;
+    var q = kotakSaku(k), t = [titik(q[0], q[1]), titik(q[2], q[1]), titik(q[2], q[3]), titik(q[0], q[3])], X = t.map(function (z) { return z[0]; }), Y = t.map(function (z) { return z[1]; }), x = Math.min.apply(0, X), y = Math.min.apply(0, Y); f.style.width = Math.max.apply(0, X) - x + 'px'; f.style.height = Math.max.apply(0, Y) - y + 'px'; f.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px)';
+  }
+
+  /* ---------- potong ulang kaos, dan muatnya di panggung ---------- */
+  function jahit(P) {
+    var m = K.model.polos, B = W.bidangKaos(kaos.m), asli = W.kaosAsli(kaos.m); if (!m || !m.siap) return false;
+    ['depan', 'belakang'].forEach(function (s) { var f = m[s].foto; if (asli) K.ubah('polos', s, f, 1, f.naturalHeight / f.naturalWidth); else { var c = temp[s] = W.potongKaos(f, s, kaos.m, P, temp[s]); K.ubah('polos', s, c, c.L, c.H); } });
+    b.peta = Math.max(1, B.L, B.H / 1.0175); b.bidang = B; gambar('depan'); gambar('belakang'); return true;
+  }
+  function longgar() { var s = stage.offsetWidth < 560 && !$('tp-ukuran').hidden; if (B3) B3.longgar = s ? .9 : 1.03; return s ? .9 : 1.02; }   /* di HP, sisakan tempat buat kotak tariknya */
+  function besar() { var B = b.bidang || { L: 1, H: 1.0175 }; return Math.min(stage.offsetWidth * longgar() / Math.max(1, B.L * .96), (stage.offsetHeight - 8) / (.1075 + B.H)); }
+
+  /* ---------- ganti jenis baju ---------- */
+  var mintaBaju = 'kaos', mintaOrang = null;
+  function tombolBaju() { W.semua('button', $('pilih-baju')).forEach(function (x) { x.setAttribute('aria-pressed', String(x.dataset.baju === mintaBaju)); }); W.semua('button', $('pilih-orang')).forEach(function (x) { x.setAttribute('aria-pressed', String((x.dataset.orang || null) === mintaOrang)); }); }
+  function pakaiBaju(j, o) {
+    if (o === undefined) o = mintaOrang; berhenti(); if (j === mintaBaju && o === mintaOrang) return; mintaBaju = j; mintaOrang = o; tombolBaju(); kabar('baju-status');
+    if (j === 'kaos' && !o) { if (B3) B3.batal(); return tukar(kaos, null); }
+    kabar('baju-status', o ? W.t('Sebentar, bajunya lagi dipakaikan…', 'One moment, putting it on…') : W.t('Sebentar, bajunya lagi disiapkan…', 'One moment, getting the garment ready…'));
+    (M3 ? Promise.resolve(M3) : import('./studio/baju3d.js')).then(function (m) { M3 = m; return B3 ? null : W.GL.gambar('img/logo/lockup-cream.webp'); }).then(function (g) {
+      if (!B3) { B3 = new M3.Baju3D($('kanvas-baju'), { label: g, kabar: function (s) { sek.classList.toggle('menghitung', s); } }); tata(); aturLatar(); }
+      if (j !== 'kaos' && !rak[j]) { var a = M3.AWAL[j](); rak[j] = { baju: j, opsi: a.opsi, tabel: a.tabel, u: 'L', m: salin(a.tabel.L), kantong: a.kantong, kain: a.bahan.kain, motif: 'polos', bagian: [], warna2: '#F4EFE4', kancing: '' }; }
+      if (mintaBaju !== j || mintaOrang !== o) return; if (menuju) { kaos.m = salin(menuju.b); menuju = null; jahitUlang = true; }
+      var d = j === 'kaos' ? kaos : rak[j]; return B3.pakai(untuk3D(d, o)).then(function () { if (mintaBaju === j && mintaOrang === o) { kabar('baju-status'); tukar(d, o); } });
+    }).catch(function (e) { if (window.console) console.warn(e); mintaBaju = D.baju; mintaOrang = S.orang; tombolBaju(); kabar('baju-status', W.t('Baju ini belum bisa tampil di browsermu. Coba pakai Chrome atau Safari versi terbaru.', 'This garment can’t be shown in your browser. Try the latest Chrome or Safari.')); });
+  }
+  function tukar(d, o) {
+    if (menuju) { kaos.m = salin(menuju.b); jahitUlang = true; } D = d; S.baju = d.baju; S.orang = o || null; aktif = d.kantong.length ? d.kantong[0].id : null; menuju = null; if (aktif && d.kantong[0].sisi === 'dua') sisiSaku = 'kiri'; else if (aktif) sisiSaku = d.kantong[0].sisi;
+    sek.classList.toggle('pakai3d', t3()); sek.classList.toggle('dikenakan', !!S.orang); $('tab-model').hidden = d === kaos; if (d === kaos && !$('tp-model').hidden) tab('ukuran');
+    if (t3()) { B3.sudut = B3.tuju = S.sisi === 'depan' ? 0 : PI; var q = untuk3D(), beda = JSON.stringify(q.m) !== JSON.stringify(B3.d.m); B3.gantiBahan(q); B3.gambarKantong(q.kantong); if (beda) B3.ubahUkuran(q, true); } else b.putar = S.sisi === 'depan' ? 0 : PI;
+    relKotor = true; tata(); gambar('depan'); gambar('belakang'); tulisSemua(); tulisDesain(); tulisOrang();
+  }
+  function tulisOrang() { var o = S.orang && M3.ORANG[S.orang]; $('orang-ket').hidden = !o; if (o) $('orang-ket').textContent = W.t('Manekin ' + S.orang + ', tinggi ' + o.tinggi + ' cm, lingkar dada ' + o.lingkarDada + ' cm.', (S.orang === 'cowok' ? 'Male' : 'Female') + ' mannequin, ' + o.tinggi + ' cm tall, ' + o.lingkarDada + ' cm chest.'); }
+  W.semua('button', $('pilih-orang')).forEach(function (x) { x.addEventListener('click', function () { pakaiBaju(mintaBaju, x.dataset.orang || null); }); });
+  function tulisSemua() { tulisUkuran(); tulisModel(); tulisSaku(); daftarBahan(); tulisBahan(); tulisWarna(); }
+  W.semua('button', $('pilih-baju')).forEach(function (x) { x.addEventListener('click', function () { pakaiBaju(x.dataset.baju); }); });
+  $('pilih-baju').addEventListener('pointerenter', function () { if (!M3) import('./studio/baju3d.js').catch(function () {}); }, { once: true });
+
+  /* ---------- keterangan untuk form pesanan, selalu dalam bahasa Indonesia ---------- */
+  function namaBaju() { return D === kaos ? 'Kaos ' + W.POTONG[kaos.potong].nama.toLowerCase() : D.baju === 'kemeja' ? 'Kemeja' : 'Work shirt'; }
+  function koma(n) { return String(Math.round(n * 10) / 10).replace('.', ','); }
+  function catatan() {
+    var e = W.en, t = [], pas = sesuaiChart(D.u); if (D === kaos && pas && !kaos.kantong.length) return ''; W.en = false;
+    try {
+      t.push('Dari studio 3D: ' + namaBaju() + ', ' + (pas ? 'ukuran contoh ' + D.u : 'ukuran custom') + ' (' + kolom().map(function (k) { return k.nama.toLowerCase() + ' ' + koma(D.m[k.id]) + ' cm'; }).join(', ') + ').');
+      if (D !== kaos) { t.push('Kain ' + M3.KAIN[D.kain].nama + (D.motif === 'polos' ? '' : ', motif ' + D.motif) + '. Model: ' + M3.MODUL.PILIHAN.filter(function (p) { return !p.jika || p.jika(D.opsi); }).map(function (p) { return p.nama.toLowerCase() + ' ' + p.isi.filter(function (q) { return q[0] === D.opsi[p.id]; })[0][1].toLowerCase(); }).join(', ') + '.'); if (D.bagian.length) t.push('Beda warna ' + D.warna2 + ': ' + D.bagian.join(', ') + '.'); }
+      D.kantong.forEach(function (k, i) { t.push('Kantong ' + (i + 1) + ': ' + (k.sisi !== 'dua' && Math.abs(k.x + k.l / 2) < 1.5 ? 'di tengah' : { kiri: 'kiri', kanan: 'kanan', dua: 'kiri dan kanan' }[k.sisi]) + ', ' + koma(k.l) + ' x ' + koma(k.t) + ' cm, bentuk ' + k.bentuk + ', ' + { tanpa: 'tanpa tutup', lurus: 'tutup lurus', lancip: 'tutup lancip' }[k.tutup] + ', ' + koma(k.y) + ' cm dari bahu' + (k.sisi !== 'dua' && Math.abs(k.x + k.l / 2) < 1.5 ? '' : ', ' + koma(Math.max(0, k.x)) + ' cm dari tengah') + (D === kaos && kaos.beda ? ', warna ' + kaos.warna2 : '') + '.'); });
+      if (S.orang) t.push('Dicoba di manekin ' + S.orang + ', tinggi ' + M3.ORANG[S.orang].tinggi + ' cm.');
+    } finally { W.en = e; } return t.join('\n');
+  }
+
   /* ---------- mulai ---------- */
   if (!pakai3D) sek.classList.add('tanpa-3d');
-  function bahasa() { ketTinta(); W.semua('button', $('palette')).forEach(function (x, i) { var t = W.t(KAIN[i][0], KAIN[i][2]); x.setAttribute('aria-label', t); x.title = t; }); tulisWarna(); tulisBidang(); tulisBahan(); tulisDesain(); ['c-status', 'd-status', 'mock-status'].forEach(function (i) { kabar(i); }); }
+  function bahasa() { ketTinta(); W.semua('button', $('palette')).forEach(function (x, i) { var t = W.t(KAIN[i][0], KAIN[i][2]); x.setAttribute('aria-label', t); x.title = t; }); tulisSemua(); tulisBidang(); tulisDesain(); tulisOrang(); ['c-status', 'd-status', 'mock-status'].forEach(function (i) { kabar(i); }); }
   if (window.ResizeObserver) new ResizeObserver(tata).observe(sek); else window.addEventListener('resize', tata);
-  tata(); bahan(1); warna('#F4EFE4', true); bahasa(); W.saat('bahasa', bahasa); W.saat('lampu', function () { var h = S.hex; S.hex = ''; b.celup = 1; warna(h, true); });
+  daftarBahan(); tata(); bahan(1); warna('#F4EFE4', true); bahasa(); W.saat('bahasa', bahasa); W.saat('lampu', function () { var h = S.hex; S.hex = ''; b.celup = 1; warna(h, true); });
   W.GL.gambar('img/logo/wordmark-red.webp').then(function (im) { if (W.desain.nama.trim()) return W.kabari('desain', 'awal'); if (!S.desain.depan) S.desain.depan = { img: im, ar: im.naturalWidth / im.naturalHeight, w: .30, cx: .5, cy: .31, rot: 0, contoh: true, judul: '' }; gambar('depan'); tulisDesain(); });
   W.GL.gambar('img/logo/w-mark-red.webp').then(function (im) { if (S.desain.belakang) return; S.desain.belakang = { img: im, ar: im.naturalWidth / im.naturalHeight, w: .12, cx: .5, cy: .125, rot: 0, contoh: true, judul: '' }; gambar('belakang'); tulisDesain(); });
   if (pakai3D) K.muat('polos', 'img/polos-depan.webp', 'img/polos-belakang.webp').then(function () { sek.classList.add('gl'); if (!W.tenang.matches) mainkan(0); });
   K.cv.addEventListener('webglcontextlost', function (e) { e.preventDefault(); sek.classList.remove('gl'); });
-  /* warna dan bahan pilihan ikut ke form pesanan, tanpa menimpa isian yang sudah ditulis sendiri */
-  var titip = '';
+  /* ukuran, kantong, warna, dan bahan pilihan ikut ke form pesanan, tanpa menimpa isian yang sudah ditulis sendiri */
+  var titip = {};
+  function titipkan(id, v, acara) { var e = $(id); if (e.value.trim() && e.value !== titip[id]) return false; e.value = v; titip[id] = e.value; e.dispatchEvent(new Event(acara || 'input', { bubbles: true })); return true; }
   document.querySelector('.dok-kaki a').addEventListener('click', function () {
-    var w = $('o-warna'), k = $('o-bahan'), n = W.t(S.nama[0], S.nama[1]);
-    if (!w.value.trim() || w.value === titip) { w.value = titip = n + ' ' + S.hex; w.dispatchEvent(new Event('input', { bubbles: true })); $('o-warna-pick').value = S.hex.toLowerCase(); }
-    if (!k.value) W.semua('option', k).forEach(function (o) { if (o.value.indexOf(W.BAHAN[S.kain].id) > 0) { k.value = o.value; k.dispatchEvent(new Event('change', { bubbles: true })); } });
+    if (titipkan('o-warna', W.t(S.nama[0], S.nama[1]) + ' ' + S.hex)) $('o-warna-pick').value = S.hex.toLowerCase();
+    var c = catatan(), cb = W.BAHAN[S.kain].id, o = W.semua('option', $('o-bahan')).filter(function (x) { return D === kaos ? x.value.indexOf(cb) > 0 : x.value.indexOf('Bahan lain') === 0; })[0];
+    titipkan('o-item', D === kaos ? W.POTONG[kaos.potong].item : 'Kemeja', 'change'); if (o) titipkan('o-bahan', o.value, 'change'); titipkan('f-catatan', c);
   });
-  W.studio = { b: b, K: K, S: S, warna: warna, sisi: sisi, tab: tab };
+  /* masuk ke halaman desain langsung membuka Ukuran. Di halaman depan cukup warna, nama, desain, dan bahan */
+  var pernah = false;
+  function gantiLaman() {
+    if (aplikasi()) { if (!pernah || !$('tab-' + (TAB.filter(function (n) { return !$('tp-' + n).hidden; })[0] || 'warna')).getClientRects().length) tab('ukuran'); pernah = true; if (!M3) setTimeout(function () { import('./studio/baju3d.js').catch(function () {}); }, 1200); }
+    else if (mintaOrang) pakaiBaju(mintaBaju, null);
+    if (!aplikasi() && ['ukuran', 'model', 'kantong'].some(function (n) { return !$('tp-' + n).hidden; })) tab('warna');
+    aturLatar(); tulisWarna(); tata();
+  }
+  W.saat('laman', gantiLaman); if (aplikasi()) gantiLaman();
+  W.studio = { b: b, K: K, S: S, warna: warna, sisi: sisi, tab: tab, baju: pakaiBaju, setel: setel, data: function () { return D; }, kaos3D: function () { return B3; }, catatan: catatan };
 })();
 
 </script>
